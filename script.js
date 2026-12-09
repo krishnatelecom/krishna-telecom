@@ -1,19 +1,36 @@
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const searchForm = document.getElementById("searchForm");
-searchForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const term = document.getElementById("searchInput").value.trim().toLowerCase();
-  if (!term) return;
-  const matches = [...document.querySelectorAll(".product, .category, .more-grid div")]
-    .filter(item => item.textContent.toLowerCase().includes(term));
-  document.querySelectorAll(".product, .category, .more-grid div").forEach(item => {
-    item.style.outline = "";
-  });
-  if (matches.length) {
-    matches[0].scrollIntoView({behavior: "smooth", block: "center"});
-    matches.forEach(item => item.style.outline = "2px solid #f2bd24");
-  } else {
-    alert("No matching product found. Please contact us on WhatsApp for help.");
-  }
-});
+const WHATSAPP_NUMBER="919950499288";
+const products=[
+{id:1,title:"LG 260L Double Door Refrigerator",category:"Refrigerators",brand:"LG",price:24990,image:"https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:2,title:"Samsung 236L Refrigerator",category:"Refrigerators",brand:"SAMSUNG",price:26990,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:3,title:"Haier 240L Double Door Refrigerator",category:"Refrigerators",brand:"Haier",price:22990,image:"https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:4,title:"Samsung 43-inch Smart LED TV",category:"LED & Smart TVs",brand:"SAMSUNG",price:19990,image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:5,title:"LG 55-inch 4K Smart TV",category:"LED & Smart TVs",brand:"LG",price:39990,image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:6,title:"Haier 50-inch Smart LED TV",category:"LED & Smart TVs",brand:"Haier",price:34990,image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:7,title:"LG 1.5 Ton 5-Star Split AC",category:"Air Conditioners",brand:"LG",price:39990,image:"https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:8,title:"Samsung 1.5 Ton Inverter AC",category:"Air Conditioners",brand:"SAMSUNG",price:37990,image:"https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:9,title:"Voltas 1.5 Ton Split AC",category:"Air Conditioners",brand:"VOLTAS",price:34990,image:"https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:10,title:"Front Load Fully Automatic Washing Machine",category:"Washing Machines",brand:"LG",price:28990,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=85",note:"Available in 7–9 kg"},
+{id:11,title:"Top Load Washing Machine",category:"Washing Machines",brand:"SAMSUNG",price:17990,image:"https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=700&q=85",note:"Ask for Best Price"},
+{id:12,title:"RO + UV Water Purifier",category:"Kitchen Appliances",brand:"LG",price:12990,image:"https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=85",note:"Clean water for your family"},
+{id:13,title:"Mixer Grinder 750W",category:"Small Appliances",brand:"Philips",price:3990,image:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=700&q=85",note:"With multiple jars"},
+{id:14,title:"Microwave Oven",category:"Kitchen Appliances",brand:"SAMSUNG",price:8990,image:"https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=700&q=85",note:"Convection oven"},
+{id:15,title:"Aata Chakki / Flour Mill",category:"Kitchen Appliances",brand:"Domestic",price:24990,image:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85",note:"Automatic flour mill"},
+{id:16,title:"Induction Cooktop",category:"Small Appliances",brand:"Prestige",price:2990,image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=85",note:"Energy efficient"}
+];
+const rupees=v=>"₹"+v.toLocaleString("en-IN");let cart=JSON.parse(localStorage.getItem("kt-cart")||"[]");let activeCategory="All";
+const categoryCards=[["Refrigerators","https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=300&q=80"],["LED & Smart TVs","https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=300&q=80"],["Air Conditioners","https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=300&q=80"],["Washing Machines","https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=300&q=80"],["Kitchen Appliances","https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=300&q=80"],["Small Appliances","https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=300&q=80"]];
+function renderCategories(){document.getElementById("categoryGrid").innerHTML=categoryCards.map(([name,image])=>`<button class="category-card" type="button" data-category="${name}"><img src="${image}" alt="${name}" loading="lazy"><strong>${name}</strong></button>`).join("");}
+function visibleProducts(){const term=document.getElementById("searchInput").value.trim().toLowerCase();return products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!term||`${p.title} ${p.brand} ${p.category}`.toLowerCase().includes(term)));}
+function renderProducts(){const list=visibleProducts();document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.title}" loading="lazy"></div><div class="product-info"><span class="product-category">${p.brand} • ${p.category}</span><h3>${p.title}</h3><div class="price"><strong>${rupees(p.price)}</strong><small>${p.note}</small></div><div class="product-actions"><button class="add-cart" type="button" data-action="cart" data-id="${p.id}">Add to Cart</button><button class="buy-now" type="button" data-action="buy" data-id="${p.id}">Buy Now</button></div></div></article>`).join("");document.getElementById("resultCount").textContent=`${list.length} products`;document.getElementById("emptyState").hidden=list.length!==0;}
+function saveCart(){localStorage.setItem("kt-cart",JSON.stringify(cart));renderCart();}
+function addToCart(id){const item=cart.find(x=>x.id===id);item?item.quantity++:cart.push({id,quantity:1});saveCart();openCart();}
+function changeQuantity(id,delta){const item=cart.find(x=>x.id===id);if(!item)return;item.quantity+=delta;if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);saveCart();}
+function renderCart(){const count=cart.reduce((sum,x)=>sum+x.quantity,0),total=cart.reduce((sum,x)=>{const p=products.find(y=>y.id===x.id);return sum+(p?p.price*x.quantity:0)},0);document.getElementById("cartCount").textContent=count;document.getElementById("cartTotal").textContent=rupees(total);document.getElementById("checkoutButton").disabled=!cart.length;const c=document.getElementById("cartItems");if(!cart.length){c.innerHTML='<div class="cart-empty">Your cart is empty</div>';return;}c.innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-item"><img src="${p.image}" alt="${p.title}"><div><h4>${p.title}</h4><strong>${rupees(p.price)}</strong><div class="qty"><button data-qty="-1" data-id="${p.id}">−</button><span>${x.quantity}</span><button data-qty="1" data-id="${p.id}">+</button></div></div><button data-remove="${p.id}">×</button></div>`}).join("");}
+function openCart(){document.getElementById("cartDrawer").classList.add("open");document.getElementById("cartOverlay").classList.add("open");}
+function closeCart(){document.getElementById("cartDrawer").classList.remove("open");document.getElementById("cartOverlay").classList.remove("open");}
+function whatsappLink(product){const message=product?`Hello, I want to buy this product from Krishna Telecom & Electronics:\n\n${product.title}\nPrice: ${rupees(product.price)}\nPlease share availability and final offer.`:`Hello, I want to place an order from Krishna Telecom & Electronics:\n\n${cart.map(x=>{const p=products.find(y=>y.id===x.id);return `${x.quantity} x ${p.title} - ${rupees(p.price*x.quantity)}`}).join("\n")}\n\nEstimated total: ${document.getElementById("cartTotal").textContent}\nPlease confirm availability and delivery.`;return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;}
+function setCategory(category){activeCategory=category;document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===category));document.getElementById("productsTitle").textContent=category==="All"?"Featured Products":category;renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});}
+ document.getElementById("year").textContent=new Date().getFullYear();renderCategories();renderProducts();renderCart();
+document.getElementById("categoryGrid").addEventListener("click",e=>{const c=e.target.closest("[data-category]");if(c)setCategory(c.dataset.category);});document.getElementById("categoryNav").addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(b)setCategory(b.dataset.category);});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();activeCategory="All";renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});});document.getElementById("searchInput").addEventListener("input",()=>{activeCategory="All";renderProducts();});document.getElementById("clearSearch").addEventListener("click",()=>{document.getElementById("searchInput").value="";setCategory("All");});
+document.getElementById("productGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const p=products.find(x=>x.id===Number(b.dataset.id));if(b.dataset.action==="cart")addToCart(p.id);if(b.dataset.action==="buy")window.open(whatsappLink(p),"_blank","noopener");});document.getElementById("cartButton").addEventListener("click",openCart);document.getElementById("closeCart").addEventListener("click",closeCart);document.getElementById("cartOverlay").addEventListener("click",closeCart);document.getElementById("cartItems").addEventListener("click",e=>{const q=e.target.closest("[data-qty]");if(q)changeQuantity(Number(q.dataset.id),Number(q.dataset.qty));const r=e.target.closest("[data-remove]");if(r){cart=cart.filter(x=>x.id!==Number(r.dataset.remove));saveCart();}});document.getElementById("checkoutButton").addEventListener("click",()=>{if(cart.length)window.open(whatsappLink(null),"_blank","noopener");});
