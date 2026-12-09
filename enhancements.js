@@ -1,7 +1,4 @@
-/* Extra catalog products and real product images.
-   Loaded after script.js, so it extends the existing store without replacing
-   its cart, WhatsApp, and checkout functionality. */
-
+/* Expanded catalog loaded after script.js */
 const extraProducts = [
   {id:35,title:'Samsung 65-inch Crystal 4K TV',category:'LED & Smart TVs',brand:'Samsung',price:64990,image:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',description:'A large-screen 4K television for movies, sport and streaming.',specs:{Screen:'65 inch',Display:'Crystal 4K UHD',Brand:'Samsung'}},
   {id:36,title:'Sony Bravia 43-inch 4K Google TV',category:'LED & Smart TVs',brand:'Sony',price:47990,image:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85',description:'Premium 4K Google TV with smart streaming and voice support.',specs:{Screen:'43 inch',Display:'4K HDR',Brand:'Sony'}},
@@ -29,38 +26,51 @@ const extraProducts = [
   {id:58,title:'Elica Wall-Mounted Chimney',category:'Kitchen Appliances',brand:'Elica',price:14990,image:'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85',description:'Kitchen chimney for cleaner cooking with less smoke.',specs:{Brand:'Elica',Type:'Wall-mounted chimney'}}
 ];
 
-extraProducts.forEach(p => {
-  if (!products.some(existing => existing.id === p.id)) products.push(p);
-});
-
+extraProducts.forEach(p => { if (!products.some(existing => existing.id === p.id)) products.push(p); });
 products.forEach(p => {
   if (p.category === 'Mobile Phones' && (!p.image || p.image.includes('×'))) {
-    p.image = p.title.startsWith('Samsung')
-      ? 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=85'
-      : p.title.startsWith('Apple')
-        ? 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85'
-        : 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85';
+    p.image = p.title.startsWith('Samsung') ? 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=85' : p.title.startsWith('Apple') ? 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85' : 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85';
   }
 });
 
 categories.splice(0, categories.length, ...new Set(products.map(p => p.category)));
 brands.splice(0, brands.length, ...[...new Set(products.map(p => p.brand))].sort((a,b) => a.localeCompare(b)));
 
-const page = document.body.dataset.page;
+const extraPage = document.body.dataset.page;
 
-if (page === 'home') {
+if (extraPage === 'home') {
   const cg = document.getElementById('categoryGrid');
-  if (cg) cg.innerHTML = categories.map(c => {
-    const p = products.find(x => x.category === c);
-    return `<a class="category-card" href="category.html?category=${encodeURIComponent(c)}"><img loading="lazy" src="${safeImage(p.image)}" alt="${c}"><strong>${c}</strong></a>`;
-  }).join('');
-
+  if (cg) cg.innerHTML = categories.map(c => { const p = products.find(x => x.category === c); return `<a class="category-card" href="category.html?category=${encodeURIComponent(c)}"><img loading="lazy" src="${safeImage(p.image)}" alt="${c}"><strong>${c}</strong></a>`; }).join('');
   const pg = document.getElementById('productGrid');
   if (pg) pg.innerHTML = products.slice(0, 12).map(productCard).join('');
 }
 
-if (page === 'category') {
+if (extraPage === 'category') {
   const cat = params.get('category');
   const brand = params.get('brand');
-  const q = (params.get('q') || '').trim().toLowerNull().toLowerCase();
+  const q = (params.get('q') || '').trim().toLowerCase();
+  let list = products.filter(p => (!cat || p.category === cat) && (!brand || p.brand === brand) && (!q || `${p.title} ${p.brand} ${p.category}`.toLowerCase().includes(q)));
+  const title = document.getElementById('categoryTitle');
+  const count = document.getElementById('resultCount');
+  const grid = document.getElementById('productGrid');
+  if (title) title.textContent = cat || brand ? (cat || brand) : (q ? `Search: ${params.get('q')}` : 'All Products');
+  if (count) count.textContent = `${list.length} products`;
+  if (grid) grid.innerHTML = list.length ? list.map(productCard).join('') : '<p class="empty">No products found.</p>';
+  const filters = document.getElementById('categoryFilters');
+  if (filters) filters.innerHTML = `<a class="${!cat ? 'active' : ''}" href="category.html">All</a>` + categories.map(c => `<a class="${cat === c ? 'active' : ''}" href="category.html?category=${encodeURIComponent(c)}">${c}</a>`).join('');
 }
+
+if (extraPage === 'brands') {
+  const bg = document.getElementById('brandGrid');
+  if (bg) bg.innerHTML = brands.map(b => `<a class="brand-card" href="category.html?brand=${encodeURIComponent(b)}"><span>${b.slice(0,1)}</span><strong>${b}</strong><small>${products.filter(p => p.brand === b).length} products</small></a>`).join('');
+}
+
+if (extraPage === 'product') {
+  const p = productById(params.get('id'));
+  const el = document.getElementById('productDetail');
+  if (p && el) {
+    el.innerHTML = `<nav class="breadcrumb"><a href="index.html">Home</a> / <a href="category.html?category=${encodeURIComponent(p.category)}">${p.category}</a> / ${p.title}</nav><div class="detail-layout"><div><div class="detail-image"><img src="${safeImage(p.image)}" alt="${p.title}"></div></div><div class="detail-info"><small>${p.brand} · ${p.category}</small><h1>${p.title}</h1><div class="price-row large"><strong>${rupees(p.price)}</strong><span>Displayed price — confirm current price</span></div><p>${p.description || ''}</p><ul class="feature-list"><li>Ask us to confirm current availability</li><li>Delivery and installation available on request</li><li>Genuine product — confirm warranty and model</li></ul>${p.specs ? `<h2>Product details</h2><dl class="spec-list">${Object.entries(p.specs).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}<div class="detail-actions"><button class="btn secondary" data-add="${p.id}">Add to Cart</button><button class="btn primary" data-buy="${p.id}">Buy Now</button></div><a class="whatsapp-order" href="${whatsappProduct(p)}" target="_blank" rel="noopener">Ask about this product on WhatsApp</a></div></div><section class="related-products"><h2>More from ${p.category}</h2><div class="product-grid">${products.filter(x => x.category === p.category && x.id !== p.id).slice(0,4).map(productCard).join('')}</div></section>`;
+  }
+}
+
+bindProductActions(document);
