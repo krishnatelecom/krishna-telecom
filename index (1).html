@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Telecom &amp; Electronics — Product Catalog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">KT</span>
+        <div>
+          <h1>Krishna Telecom &amp; Electronics</h1>
+          <p>India's Best Brands Under One Roof</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search products, brands, or categories..." aria-label="Search products" />
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill">Top Quality Products at Best Prices</span>
+      <h2>Electronics &amp; Home Appliances Catalog</h2>
+      <p>Browse Refrigerators, LED &amp; Smart TVs, Air Conditioners, and Home Appliances from trusted brands.</p>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div id="brandFilter" class="filter-bar"></div>
+    <div id="catalogContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Krishna Telecom &amp; Electronics • Edit <code>catalog.json</code> to add missing products or update prices.</p>
+    </div>
+  </footer>
+
+  <script>
+    let catalogData = null;
+    let selectedBrand = "ALL";
+
+    async function loadCatalog() {
+      const res = await fetch("catalog.json");
+      catalogData = await res.json();
+      renderBrands();
+      renderCatalog();
+    }
+
+    function renderBrands() {
+      const bar = document.getElementById("brandFilter");
+      const brands = ["ALL", ...(catalogData.brands || [])];
+      bar.innerHTML = brands.map(b =>
+        `<button class="filter-btn ${selectedBrand === b ? "active" : ""}" data-brand="${b}">${b === "ALL" ? "All Brands" : b}</button>`
+      ).join("");
+
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedBrand = btn.dataset.brand;
+          renderBrands();
+          renderCatalog();
+        });
+      });
+    }
+
+    function renderCatalog() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("catalogContainer");
+
+      const sections = catalogData.categories.map(cat => {
+        const filtered = cat.items.filter(item => {
+          const textMatch = !q ||
+            item.title.toLowerCase().includes(q) ||
+            cat.name.toLowerCase().includes(q) ||
+            item.price.toLowerCase().includes(q);
+          const brandMatch = selectedBrand === "ALL" ||
+            item.title.toLowerCase().includes(selectedBrand.toLowerCase());
+          return textMatch && brandMatch;
+        });
+
+        if (!filtered.length) return "";
+
+        return `
+          <section class="category-section">
+            <h3>${cat.name}</h3>
+            <div class="grid">
+              ${filtered.map(item => `
+                <article class="card">
+                  <h4>${item.title}</h4>
+                  <p class="price">${item.price}</p>
+                  <span class="note">${item.note || ""}</span>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = sections || `<p class="empty">No matching catalog items found. Try clearing your search or filter.</p>`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
+    loadCatalog();
+  </script>
+</body>
+</html>
