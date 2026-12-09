@@ -1,39 +1,47 @@
-/* Extra catalog products and real product images */
+/* Expanded appliance catalog */
+
 const extraProducts = [
-{id:35,title:'Samsung 65-inch Crystal 4K TV',category:'LED & Smart TVs',brand:'Samsung',price:64990,image:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',description:'A large-screen 4K television for movies, sport and streaming.',specs:{Screen:'65 inch',Display:'Crystal 4K UHD',Brand:'Samsung'}},
-{id:36,title:'Sony Bravia 43-inch 4K Google TV',category:'LED & Smart TVs',brand:'Sony',price:47990,image:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85',description:'Premium 4K Google TV with smart streaming and voice support.',specs:{Screen:'43 inch',Display:'4K HDR',Brand:'Sony'}},
-{id:37,title:'LG 18kg Top Load Washing Machine',category:'Washing Machines',brand:'LG',price:38990,image:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85',description:'High-capacity washer for larger families.',specs:{Capacity:'18 kg',Type:'Top load',Brand:'LG'}},
-{id:38,title:'Bosch 9kg Front Load Washer',category:'Washing Machines',brand:'Bosch',price:42990,image:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85',description:'Quiet front-load washing machine with multiple wash programs.',specs:{Capacity:'9 kg',Type:'Front load',Brand:'Bosch'}},
-{id:39,title:'Daikin 1.5 Ton Inverter AC',category:'Air Conditioners',brand:'Daikin',price:46990,image:'https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=900&q=85',description:'Efficient inverter split AC for comfortable room cooling.',specs:{Capacity:'1.5 ton',Type:'Inverter split AC',Brand:'Daikin'}},
-{id:40,title:'Carrier 1 Ton Split Air Conditioner',category:'Air Conditioners',brand:'Carrier',price:32990,image:'https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=900&q=85',description:'Compact split AC suitable for small rooms.',specs:{Capacity:'1 ton',Type:'Split AC',Brand:'Carrier'}},
-{id:41,title:'Apple iPhone 15',category:'Mobile Phones',brand:'Apple',price:69999,image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85',description:'Ask us for current iPhone 15 storage variants and exchange offers.',specs:{Brand:'Apple',Storage:'Multiple options available'}},
-{id:42,title:'Samsung Galaxy S24',category:'Mobile Phones',brand:'Samsung',price:74999,image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=85',description:'Premium Samsung smartphone. Confirm model and available colour.',specs:{Brand:'Samsung',Storage:'Multiple options available'}},
-{id:43,title:'OnePlus 12R Smartphone',category:'Mobile Phones',brand:'OnePlus',price:39999,image:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85',description:'Fast OnePlus smartphone for work and entertainment.',specs:{Brand:'OnePlus',Storage:'Multiple options available'}},
-{id:44,title:'Redmi Note 13 Pro',category:'Mobile Phones',brand:'Xiaomi',price:24999,image:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85',description:'Feature-packed Redmi smartphone. Ask for available variants.',specs:{Brand:'Xiaomi',Storage:'Multiple options available'}},
-{id:45,title:'Nothing Phone 2',category:'Mobile Phones',brand:'Nothing',price:39999,image:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85',description:'Distinctive smartphone design with smooth everyday performance.',specs:{Brand:'Nothing',Storage:'Multiple options available'}},
-{id:46,title:'realme Narzo 70',category:'Mobile Phones',brand:'realme',price:16999,image:'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=900&q=85',description:'Affordable realme smartphone for daily use.',specs:{Brand:'realme',Storage:'Multiple options available'}},
-{id:47,title:'boAt Rockerz Wireless Headphones',category:'Audio & Speakers',brand:'boAt',price:2499,image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',description:'Wireless over-ear headphones for music and calls.',specs:{Brand:'boAt',Type:'Wireless headphones'}},
-{id:48,title:'JBL PartyBox Portable Speaker',category:'Audio & Speakers',brand:'JBL',price:22990,image:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85',description:'Powerful portable party speaker for indoor and outdoor use.',specs:{Brand:'JBL',Type:'Portable speaker'}},
-{id:49,title:'Apple Watch SE',category:'Smartwatches',brand:'Apple',price:29999,image:'https://images.unsplash.com/photo-1557438159-51eec7a6c9e8?auto=format&fit=crop&w=900&q=85',description:'Smartwatch for fitness, notifications and everyday convenience.',specs:{Brand:'Apple',Type:'Smartwatch'}},
-{id:50,title:'Samsung Galaxy Watch 6',category:'Smartwatches',brand:'Samsung',price:29999,image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85',description:'Fitness and health tracking smartwatch from Samsung.',specs:{Brand:'Samsung',Type:'Smartwatch'}},
-{id:51,title:'Lenovo IdeaPad 15-inch Laptop',category:'Computers & Accessories',brand:'Lenovo',price:52990,image:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85',description:'Everyday laptop for study, office work and entertainment.',specs:{Brand:'Lenovo',Screen:'15 inch'}},
-{id:52,title:'Dell Inspiron 14-inch Laptop',category:'Computers & Accessories',brand:'Dell',price:56990,image:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85',description:'Compact laptop with configurable processor and memory options.',specs:{Brand:'Dell',Screen:'14 inch'}},
-{id:53,title:'LG 260L Side-by-Side Refrigerator',category:'Refrigerators',brand:'LG',price:34990,image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=85',description:'Modern refrigerator with spacious storage compartments.',specs:{Capacity:'260 litres',Brand:'LG',Type:'Side-by-side'}},
-{id:54,title:'Samsung 360L Convertible Refrigerator',category:'Refrigerators',brand:'Samsung',price:44990,image:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=85',description:'Flexible convertible refrigerator for busy households.',specs:{Capacity:'360 litres',Brand:'Samsung',Type:'Convertible'}},
-{id:55,title:'Philips Digital Air Fryer',category:'Kitchen Appliances',brand:'Philips',price:8999,image:'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85',description:'Air fryer for low-oil cooking at home.',specs:{Brand:'Philips',Type:'Digital air fryer'}},
-{id:56,title:'Prestige 4-Burner Gas Stove',category:'Kitchen Appliances',brand:'Prestige',price:11990,image:'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85',description:'Four-burner gas stove for family cooking.',specs:{Brand:'Prestige',Burners:'4'}},
-{id:57,title:'Crompton High-Speed Ceiling Fan',category:'Home Appliances',brand:'Crompton',price:3299,image:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85',description:'High-speed ceiling fan with a modern finish.',specs:{Brand:'Crompton',Type:'Ceiling fan'}},
-{id:58,title:'Elica Wall-Mounted Chimney',category:'Kitchen Appliances',brand:'Elica',price:14990,image:'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85',description:'Kitchen chimney for cleaner cooking with less smoke.',specs:{Brand:'Elica',Type:'Wall-mounted chimney'}}
+  {id:35,title:'LG 8kg AI Direct Drive Washing Machine',category:'Washing Machines',brand:'LG',price:44990,image:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85',description:'Front-load washing machine for powerful, fabric-friendly cleaning.',specs:{Capacity:'8 kg',Type:'Front load',Brand:'LG'}},
+  {id:36,title:'Samsung 8kg EcoBubble Washer',category:'Washing Machines',brand:'Samsung',price:38990,image:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85',description:'Efficient washing machine with EcoBubble technology.',specs:{Capacity:'8 kg',Type:'Front load',Brand:'Samsung'}},
+  {id:37,title:'Daikin 1.5 Ton 5 Star Inverter AC',category:'Air Conditioners',brand:'Daikin',price:52990,image:'https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=900&q=85',description:'Energy-efficient inverter AC for quiet and consistent cooling.',specs:{Capacity:'1.5 ton',Type:'Inverter split AC',Brand:'Daikin'}},
+  {id:38,title:'Carrier 1 Ton Smart Split AC',category:'Air Conditioners',brand:'Carrier',price:37990,image:'https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=900&q=85',description:'Compact split AC with smart cooling controls.',specs:{Capacity:'1 ton',Type:'Smart split AC',Brand:'Carrier'}},
+  {id:39,title:'LG 55-inch 4K Smart LED TV',category:'LED & Smart TVs',brand:'LG',price:49990,image:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',description:'Large 4K smart television for movies and streaming.',specs:{Screen:'55 inch',Display:'4K UHD',Brand:'LG'}},
+  {id:40,title:'Sony Bravia 43-inch 4K Google TV',category:'LED & Smart TVs',brand:'Sony',price:46990,image:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=900&q=85',description:'Google TV with rich 4K picture quality.',specs:{Screen:'43 inch',Display:'4K HDR',Brand:'Sony'}},
+  {id:41,title:'Aquaguard RO+UV+UF Water Purifier',category:'Water Purifiers',brand:'Aquaguard',price:18990,image:'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=85',description:'Advanced RO, UV and UF water purifier for daily family use.',specs:{Purification:'RO + UV + UF',Storage:'7 litre',Brand:'Aquaguard'}},
+  {id:42,title:'Kent Grand Plus RO Water Purifier',category:'Water Purifiers',brand:'Kent',price:16990,image:'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=85',description:'High-quality RO purifier with mineral retention technology.',specs:{Purification:'RO + UV + UF',Storage:'9 litre',Brand:'Kent'}},
+  {id:43,title:'Livpure Glo RO+UV Water Purifier',category:'Water Purifiers',brand:'Livpure',price:12990,image:'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=85',description:'Compact water purifier for clean and safe drinking water.',specs:{Purification:'RO + UV',Storage:'7 litre',Brand:'Livpure'}},
+  {id:44,title:'Blue Star RO+UV+Alkaline Purifier',category:'Water Purifiers',brand:'Blue Star',price:19990,image:'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=85',description:'Premium alkaline water purifier with multiple purification stages.',specs:{Purification:'RO + UV + Alkaline',Storage:'8 litre',Brand:'Blue Star'}},
+  {id:45,title:'LG 260L Double Door Refrigerator',category:'Refrigerators',brand:'LG',price:27990,image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=900&q=85',description:'Spacious double-door refrigerator for everyday storage.',specs:{Capacity:'260 litre',Type:'Double door',Brand:'LG'}},
+  {id:46,title:'Samsung 360L Convertible Refrigerator',category:'Refrigerators',brand:'Samsung',price:44990,image:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=85',description:'Convertible refrigerator with flexible storage space.',specs:{Capacity:'360 litre',Type:'Convertible',Brand:'Samsung'}},
+  {id:47,title:'Panasonic 25L Convection Microwave',category:'Kitchen Appliances',brand:'Panasonic',price:12990,image:'https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=900&q=85',description:'Convection microwave for baking, grilling and reheating.',specs:{Capacity:'25 litre',Type:'Convection',Brand:'Panasonic'}},
+  {id:48,title:'Philips Digital Air Fryer XL',category:'Kitchen Appliances',brand:'Philips',price:9990,image:'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85',description:'Large-capacity air fryer for healthier family cooking.',specs:{Capacity:'6.2 litre',Type:'Air fryer',Brand:'Philips'}},
+  {id:49,title:'Prestige 4-Burner Gas Stove',category:'Kitchen Appliances',brand:'Prestige',price:11990,image:'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85',description:'Four-burner gas stove for convenient family cooking.',specs:{Burners:'4',Type:'Glass-top',Brand:'Prestige'}},
+  {id:50,title:'Elica 90cm Kitchen Chimney',category:'Kitchen Appliances',brand:'Elica',price:16990,image:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=85',description:'Wall-mounted chimney for cleaner, smoke-free cooking.',specs:{Width:'90 cm',Type:'Wall-mounted',Brand:'Elica'}},
+  {id:51,title:'Crompton High-Speed Ceiling Fan',category:'Fans & Lighting',brand:'Crompton',price:3990,image:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85',description:'High-speed ceiling fan with a modern finish.',specs:{Type:'Ceiling fan',Brand:'Crompton'}},
+  {id:52,title:'Bajaj Room Heater 2000W',category:'Fans & Lighting',brand:'Bajaj',price:3590,image:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85',description:'Compact room heater for safe personal heating.',specs:{Power:'2000 W',Type:'Room heater',Brand:'Bajaj'}},
+  {id:53,title:'boAt Bluetooth Speaker',category:'Audio & Speakers',brand:'boAt',price:3490,image:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85',description:'Portable Bluetooth speaker with powerful sound.',specs:{Type:'Bluetooth speaker',Brand:'boAt'}},
+  {id:54,title:'JBL Portable Party Speaker',category:'Audio & Speakers',brand:'JBL',price:22990,image:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85',description:'Portable party speaker for indoor and outdoor use.',specs:{Type:'Party speaker',Brand:'JBL'}},
+  {id:55,title:'Godrej 190L Single Door Refrigerator',category:'Refrigerators',brand:'Godrej',price:18990,image:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=85',description:'Compact single-door refrigerator for smaller homes.',specs:{Capacity:'190 litre',Type:'Single door',Brand:'Godrej'}},
+  {id:56,title:'Haier 32-inch HD LED TV',category:'LED & Smart TVs',brand:'Haier',price:11990,image:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',description:'Compact HD TV for bedrooms and smaller rooms.',specs:{Screen:'32 inch',Display:'HD LED',Brand:'Haier'}},
+  {id:57,title:'Whirlpool 7kg Front Load Washer',category:'Washing Machines',brand:'Whirlpool',price:31990,image:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=900&q=85',description:'Reliable front-load washer for everyday laundry.',specs:{Capacity:'7 kg',Type:'Front load',Brand:'Whirlpool'}},
+  {id:58,title:'Voltas 1.5 Ton Split AC',category:'Air Conditioners',brand:'Voltas',price:39990,image:'https://images.unsplash.com/photo-1631545806609-2a6d93ad8a4e?auto=format&fit=crop&w=900&q=85',description:'Efficient split AC for medium to large rooms.',specs:{Capacity:'1.5 ton',Type:'Split AC',Brand:'Voltas'}}
 ];
 
-extraProducts.forEach(p => { if (!products.some(existing => existing.id === p.id)) products.push(p); });
+// Remove all phone listings from the original catalog.
+for (let i = products.length - 1; i >= 0; i--) {
+  if (products[i].category === 'Mobile Phones') products.splice(i, 1);
+}
 
-products.forEach(p => {
-  if (p.category === 'Mobile Phones' && (!p.image || p.image.includes('×'))) {
-    p.image = p.title.startsWith('Samsung') ? 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=85' : p.title.startsWith('Apple') ? 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=900&q=85' : 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85';
-  }
+extraProducts.forEach(p => {
+  if (!products.some(existing => existing.id === p.id)) products.push(p);
 });
 
+// Apply a 10% store markup consistently to every displayed price.
+products.forEach(p => {
+  p.price = Math.round(p.price * 1.10);
+});
+
+// Remove invalid or missing categories and rebuild navigation lists.
 categories.splice(0, categories.length, ...new Set(products.map(p => p.category)));
 brands.splice(0, brands.length, ...[...new Set(products.map(p => p.brand))].sort((a,b) => a.localeCompare(b)));
 
@@ -41,7 +49,11 @@ const expandedPage = document.body.dataset.page;
 
 if (expandedPage === 'home') {
   const cg = document.getElementById('categoryGrid');
-  if (cg) cg.innerHTML = categories.map(c => { const p = products.find(x => x.category === c); return `<a class="category-card" href="category.html?category=${encodeURIComponent(c)}"><img loading="lazy" src="${safeImage(p.image)}" alt="${c}"><strong>${c}</strong></a>`; }).join('');
+  if (cg) cg.innerHTML = categories.map(c => {
+    const p = products.find(x => x.category === c);
+    return `<a class="category-card" href="category.html?category=${encodeURIComponent(c)}"><img loading="lazy" src="${safeImage(p.image)}" alt="${c}"><strong>${c}</strong></a>`;
+  }).join('');
+
   const pg = document.getElementById('productGrid');
   if (pg) pg.innerHTML = products.slice(0, 16).map(productCard).join('');
 }
