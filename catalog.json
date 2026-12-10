@@ -2,6 +2,38 @@
   "storeName": "Krishna Telecom & Electronics",
   "phone": "9950499288",
   "whatsapp": "919950499288",
-  "categories": ["Refrigerators","LED & Smart TVs","Air Conditioners","Washing Machines","Kitchen Appliances","Small Appliances"],
-  "brands": ["LG","SAMSUNG","Haier","Whirlpool","VOLTAS","Godrej"]
+  "categories": [
+    "Refrigerators",
+    "LED TVs",
+    "Washing Machines",
+    "Air Conditioners",
+    "Water Purifiers",
+    "Mixer Grinders",
+    "Microwave Ovens",
+    "Air Coolers",
+    "Flour Mills",
+    "Irons",
+    "Induction Cooktops",
+    "Other Home Appliances"
+  ],
+  "brands": [
+    "LG",
+    "Samsung",
+    "Haier",
+    "Whirlpool",
+    "Voltas",
+    "Godrej",
+    "IFB",
+    "Bosch",
+    "Panasonic",
+    "Kent",
+    "Aquaguard",
+    "Eureka Forbes",
+    "Bajaj",
+    "Prestige",
+    "Philips",
+    "Havells",
+    "Usha",
+    "Crompton"
+  ]
 }
