@@ -41,3 +41,6 @@ footer{background:#101d35}.footer-brand>span{background:#d39a51;color:#101d35}.c
 
 /* Keep the full product catalogue unobstructed on long pages */
 .site-header{position:static!important;top:auto!important}.category-nav{position:static!important}.product-grid{align-items:stretch}.product-card{display:flex;flex-direction:column;min-width:0}.product-photo{display:grid;place-items:center;flex:0 0 210px}.product-photo img{display:block;max-width:100%;max-height:100%;object-fit:contain}.product-info{display:flex;flex:1;flex-direction:column}.product-info .actions{margin-top:auto;padding-top:12px}.product-info small{display:block;min-height:30px;line-height:1.4}
+
+/* Dedicated category landing pages */
+body[data-category-page="true"] .hero,body[data-category-page="true"] .benefits,body[data-category-page="true"] .category-showcase{display:none}body[data-category-page="true"] .shop{padding-top:38px}body[data-category-page="true"] .shop .section-head h2{font-size:clamp(26px,4vw,38px)}
