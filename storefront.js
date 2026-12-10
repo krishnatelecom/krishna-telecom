@@ -30,16 +30,29 @@ function show(id){const p=get(id);if(!p)return;window.location.href='item.html?i
 function openCart(){ $('#cartDrawer').classList.add('open');$('#cartDrawer').setAttribute('aria-hidden','false');$('#overlay').hidden=false}
 function closeCart(){ $('#cartDrawer').classList.remove('open');$('#cartDrawer').setAttribute('aria-hidden','true');$('#overlay').hidden=true}
 if(document.body.dataset.page==='item'){
-  const id=new URLSearchParams(location.search).get('id');
-  const p=get(id);
   const root=document.getElementById('productDetail');
-  if(!root) throw new Error('Product detail container is missing');
-  if(!p){
-    root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / Products</div><h2>Product not found</h2><p>This product may have been updated. Please return to the catalogue.</p><a class="buy" href="index.html#shop">Back to products</a>';
-  } else {
-    const message='Hello, I would like to know the best price and availability for '+p.title+' (Model: '+p.model+').';
-    root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / <a href="index.html#shop">Products</a> / '+esc(p.category)+'</div><div class="detail-layout"><div class="detail-visual"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" onerror="this.style.visibility=\'hidden\'"><small>Product image · verify exact variant with store</small></div><div class="detail-copy"><span class="tag">'+esc(p.brand)+' · '+esc(p.category)+'</span><h1>'+esc(p.title)+'</h1><div class="model">Model: '+esc(p.model)+'</div><div class="detail-price">'+esc(p.priceLabel)+'</div><p class="detail-note">Reference price only, not a confirmed Krishna Telecom selling price. Checked '+esc(p.priceChecked)+'. Source: <a href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(p.priceSource)+'</a>.</p><p class="detail-note">'+esc(p.availability)+'</p><ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="detail-actions"><button class="add" id="detailAdd" type="button">Add to Cart</button><a class="buy" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="detail-contact">Krishna Telecom & Electronics · Simalwara, Rajasthan</p></div></div>';
-    document.getElementById('detailAdd').addEventListener('click',()=>{const stored=JSON.parse(localStorage.getItem('kt-cart')||'[]');const row=stored.find(x=>x.id===p.id);row?row.qty++:stored.push({id:p.id,qty:1});localStorage.setItem('kt-cart',JSON.stringify(stored));toast('Added to cart. Open the catalogue to view your cart.');});
+  try {
+    const requestedId=new URLSearchParams(location.search).get('id');
+    const aliases={
+      'Samsung-Refrigerators-Samsung-Refrigerator-0':'samsung-fridge-rt34c4522s8',
+      'LG-Refrigerators-LG-Refrigerator-0':'lg-fridge-gl-i292rpzl',
+      'LG-Washing-Machines-LG-Washing-Machine-0':'lg-washer-fhm1409bdp',
+      'LG-LED-TVs-LG-TV-0':'lg-tv-43qned75sra',
+      'LG-Water-Purifiers-LG-Water-Purifier-0':'lg-purifier-ww130np'
+    };
+    const id=aliases[requestedId]||requestedId;
+    const p=get(id);
+    if(!root) throw new Error('Product detail container is missing');
+    if(!p){
+      root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / Products</div><h2>Product not found</h2><p>This product link is outdated. Please return to the catalogue.</p><a class="buy" href="index.html#shop">Back to products</a>';
+    } else {
+      const message='Hello, I would like to know the best price and availability for '+p.title+' (Model: '+p.model+').';
+      root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / <a href="index.html#shop">Products</a> / '+esc(p.category)+'</div><div class="detail-layout"><div class="detail-visual"><img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" onerror="this.style.visibility=\'hidden\'"><small>Product image · verify exact variant with store</small></div><div class="detail-copy"><span class="tag">'+esc(p.brand)+' · '+esc(p.category)+'</span><h1>'+esc(p.title)+'</h1><div class="model">Model: '+esc(p.model)+'</div><div class="detail-price">'+esc(p.priceLabel)+'</div><p class="detail-note">Reference price only, not a confirmed Krishna Telecom selling price. Checked '+esc(p.priceChecked)+'. Source: <a href="'+esc(p.source)+'" target="_blank" rel="noopener">'+esc(p.priceSource)+'</a>.</p><p class="detail-note">'+esc(p.availability)+'</p><ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="detail-actions"><button class="add" id="detailAdd" type="button">Add to Cart</button><a class="buy" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="detail-contact">Krishna Telecom & Electronics · Simalwara, Rajasthan</p></div></div>';
+      document.getElementById('detailAdd').addEventListener('click',()=>{const stored=JSON.parse(localStorage.getItem('kt-cart')||'[]');const row=stored.find(x=>x.id===p.id);row?row.qty++:stored.push({id:p.id,qty:1});localStorage.setItem('kt-cart',JSON.stringify(stored));toast('Added to cart. Open the catalogue to view your cart.');});
+    }
+  } catch(error) {
+    if(root) root.innerHTML='<h2>Product details could not load</h2><p>Please return to the product catalogue and open the product again.</p><a class="buy" href="index.html#shop">Back to products</a>';
+    console.error('Krishna Telecom product page error:',error);
   }
 } else {
 buildFilters();buildCategoryTiles();render();renderCart();$('#year').textContent=new Date().getFullYear();
