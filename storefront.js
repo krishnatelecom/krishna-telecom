@@ -2,7 +2,18 @@ const WHATSAPP='919950499288';
 const categories=['Refrigerators','LED TVs','Washing Machines','Air Conditioners','Water Purifiers','Mixer Grinders','Microwave Ovens','Air Coolers','Flour Mills','Irons','Induction Cooktops','Other Home Appliances'];
 const brands=['Samsung','LG','Haier','Whirlpool','Godrej','Voltas','IFB','Bosch','Panasonic','Kent','Aquaguard','Eureka Forbes','Bajaj','Prestige','Philips','Havells','Usha','Crompton'];
 const categoryImages={
- 'Refrigerators':'assets/category-refrigerator.svg','LED TVs':'assets/category-tv.svg','Washing Machines':'assets/category-washer.svg','Air Conditioners':'assets/category-ac.svg','Water Purifiers':'assets/category-purifier.svg','Mixer Grinders':'assets/category-mixer.svg','Microwave Ovens':'assets/category-microwave.svg','Air Coolers':'assets/category-ac.svg','Flour Mills':'assets/category-appliance.svg','Irons':'assets/category-appliance.svg','Induction Cooktops':'assets/category-appliance.svg','Other Home Appliances':'assets/category-appliance.svg'
+ 'Refrigerators':'https://yavuzalemdar.sirv.com/WP_www.snap360photography.com/2023/09/Oversized-Products-white-02.jpg',
+ 'LED TVs':'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',
+ 'Washing Machines':'https://cdn.prod.website-files.com/67caf167d4ec246a17e7256d/685919fbe2923e4d458c8f75_ChatGPT%20Image%2023%20%D0%B8%D1%8E%D0%BD.%202025%20%D0%B3.%2C%2012_08_17%20%282%29%20%281%29.webp',
+ 'Air Conditioners':'https://www.gettyimages.com/',
+ 'Water Purifiers':'https://img-prd-pim.poorvika.com/cdn-cgi/image/width%3D500%2Cheight%3D500%2Cquality%3D75/product/AO-smith-cabinet-z2-pro-water-purifier-6-litre-white-Front-Right-View-right-view.png',
+ 'Mixer Grinders':'https://glenindia.com/cdn/shop/files/4024mg_700x700.jpg?v=1752296233',
+ 'Microwave Ovens':'https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=900&q=85',
+ 'Air Coolers':'https://images.unsplash.com/photo-1631545806609-7c1f7c8c8a7a?auto=format&fit=crop&w=900&q=85',
+ 'Flour Mills':'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=900&q=85',
+ 'Irons':'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=900&q=85',
+ 'Induction Cooktops':'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=85',
+ 'Other Home Appliances':'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85'
 };
 const photos={refrigerator:categoryImages['Refrigerators'],tv:categoryImages['LED TVs'],washer:categoryImages['Washing Machines'],ac:categoryImages['Air Conditioners'],appliance:categoryImages['Other Home Appliances'],waterPurifier:categoryImages['Water Purifiers'],mixer:categoryImages['Mixer Grinders'],home:categoryImages['Other Home Appliances']};
 const official={
