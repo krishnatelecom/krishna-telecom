@@ -2,12 +2,12 @@ const WHATSAPP='919950499288';
 const categories=['Refrigerators','LED TVs','Washing Machines','Air Conditioners','Water Purifiers','Mixer Grinders','Microwave Ovens','Air Coolers','Flour Mills','Irons','Induction Cooktops','Other Home Appliances'];
 const brands=['Samsung','LG','Haier','Whirlpool','Godrej','Voltas','IFB','Bosch','Panasonic','Kent','Aquaguard','Eureka Forbes','Bajaj','Prestige','Philips','Havells','Usha','Crompton'];
 const categoryImages={
- 'Refrigerators':'https://yavuzalemdar.sirv.com/WP_www.snap360photography.com/2023/09/Oversized-Products-white-02.jpg',
- 'LED TVs':'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85',
+ 'Refrigerators':'https://web-res.midea.com/content/dam/midea-aem/ro/pdp/mdrs619fie46/MDRS619FIE46-11.jpg',
+ 'LED TVs':'https://p.globalsources.com/IMAGES/PDT/B5186921945/55-inch-Smart-TV.jpg',
  'Washing Machines':'https://cdn.prod.website-files.com/67caf167d4ec246a17e7256d/685919fbe2923e4d458c8f75_ChatGPT%20Image%2023%20%D0%B8%D1%8E%D0%BD.%202025%20%D0%B3.%2C%2012_08_17%20%282%29%20%281%29.webp',
- 'Air Conditioners':'https://www.gettyimages.com/',
- 'Water Purifiers':'https://img-prd-pim.poorvika.com/cdn-cgi/image/width%3D500%2Cheight%3D500%2Cquality%3D75/product/AO-smith-cabinet-z2-pro-water-purifier-6-litre-white-Front-Right-View-right-view.png',
- 'Mixer Grinders':'https://glenindia.com/cdn/shop/files/4024mg_700x700.jpg?v=1752296233',
+ 'Air Conditioners':'https://www.lg.com/content/dam/channel/wcms/in/images/split-ac/us-q14cnze/gallery/US-Q14CNZE-2010X1334.jpg/jcr%3Acontent/renditions/thum-1600x1062.jpeg?w=800',
+ 'Water Purifiers':'https://rodekho.com/wp-content/uploads/2025/02/WhatsApp-Image-2025-03-11-at-8.42.13-AM-2.jpeg',
+ 'Mixer Grinders':'https://www.bajajelectricals.com/cdn/shop/files/1_890d0d8e-afa0-448c-80e1-e12ce55610cb.png?v=1748946320&width=640',
  'Microwave Ovens':'https://images.unsplash.com/photo-1585659722983-3a675dabf23d?auto=format&fit=crop&w=900&q=85',
  'Air Coolers':'https://images.unsplash.com/photo-1631545806609-7c1f7c8c8a7a?auto=format&fit=crop&w=900&q=85',
  'Flour Mills':'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=900&q=85',
