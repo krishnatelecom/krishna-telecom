@@ -38,7 +38,42 @@ if(document.body.dataset.page==='item'){
       root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / Products</div><h2>Product not found</h2><p>This product link is outdated. Please return to the catalogue.</p><a class="buy" href="index.html#shop">Back to products</a>';
     } else {
       const message='Hello, I would like to know the best price and availability for '+p.title+' (Model: '+p.model+').';
-      root.innerHTML='<div class="detail-breadcrumb"><a href="index.html">Home</a> / <a href="index.html#shop">Products</a> / '+esc(p.category)+'</div><div class="detail-layout"><div class="detail-visual">'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.title)+'" onerror="this.style.visibility=\'hidden\'">':'<div class="photo-placeholder">Product photo coming soon</div>')+'<small>Product image · verify exact variant with store</small><div class="kt-360-coming" style="margin-top:18px;padding:16px;border:1px solid #d9e4ef;border-radius:12px;background:#fff;text-align:left"><div style="display:flex;align-items:center;gap:9px;font-weight:800;color:#18324d"><span aria-hidden="true" style="font-size:22px">⟳</span><span>360° View</span><span style="margin-left:auto;font-size:10px;letter-spacing:.05em;padding:5px 8px;border-radius:20px;background:#eef3f8;color:#52677d">COMING SOON</span></div><p style="margin:8px 0 0;color:#718197;font-size:12px;line-height:1.6">A genuine 360° view and interactive interior will appear here when an exact 3D model for this product is available. Your product photos remain unchanged.</p></div></div><div class="detail-copy"><span class="tag">'+esc(p.brand)+' · '+esc(p.category)+'</span><h1>'+esc(p.title)+'</h1><div class="model">Model: '+esc(p.model)+'</div><div class="detail-price">'+esc(p.priceLabel)+'</div><p class="detail-note">Krishna Telecom listed price. Final stock, model and price are subject to store confirmation.</p><p class="detail-note">'+esc(p.availability)+'</p><ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="detail-actions"><button class="add" id="detailAdd" type="button">Add to Cart</button><a class="buy" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="detail-contact">Krishna Telecom & Electronics · Simalwara, Rajasthan</p></div></div>';
+      const angleSets={
+        'lg-washer-fhm1409bdp':[
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_base.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_additional1.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_additional2.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_additional3.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_additional4.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/l/g/lgfhm1409bdpplatinum_additional5.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/f/h/fhm1409bdp_base.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/f/h/fhm1409bdp_add1.jpeg'
+        ],
+        'samsung-fridge-rt34c4522s8':[
+          'https://mc.bajajfinserv.in/media/catalog/product/3/2/321449_rt34c4522s8hl_base.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/3/2/321449_rt34c4522s8hl_add1.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/3/2/321449_rt34c4522s8hl_add2.jpeg',
+          'https://mc.bajajfinserv.in/media/catalog/product/3/2/321449_rt34c4522s8hl_add3.jpeg'
+        ]
+      };
+      const frames=angleSets[p.id]||[];
+      const viewerMarkup=frames.length?'<section class="kt-photo360" style="margin-top:18px;padding:14px;border:1px solid #d9e4ef;border-radius:14px;background:#fff"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong style="color:#18324d">⟳ Interactive 360° photo view</strong><small id="kt360Count" style="color:#607086">Photo 1 / '+frames.length+'</small></div><div style="margin-top:10px;background:#f4f7fa;border-radius:10px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:10px;touch-action:pan-y;cursor:ew-resize"><img id="kt360Image" src="'+frames[0]+'" alt="'+esc(p.title)+' angle view" style="width:100%;height:220px;object-fit:contain;user-select:none" draggable="false"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" id="kt360Prev" class="buy">← Previous</button><button type="button" id="kt360Auto" class="add">▶ Auto rotate</button><button type="button" id="kt360Stop" class="buy">Stop</button><button type="button" id="kt360Next" class="buy">Next →</button></div><input id="kt360Range" type="range" min="0" max="'+(frames.length-1)+'" value="0" style="width:100%;margin-top:12px"><small style="display:block;color:#718197;line-height:1.5">Drag the photo or use the controls to move through the available original product images. This is a photo-based rotation preview; smooth full 360° coverage requires a complete ordered set of angle photos.</small></section>':' + viewerMarkup + '</div><div class="detail-copy"><span class="tag">'+esc(p.brand)+' · '+esc(p.category)+'</span><h1>'+esc(p.title)+'</h1><div class="model">Model: '+esc(p.model)+'</div><div class="detail-price">'+esc(p.priceLabel)+'</div><p class="detail-note">Krishna Telecom listed price. Final stock, model and price are subject to store confirmation.</p><p class="detail-note">'+esc(p.availability)+'</p><ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="detail-actions"><button class="add" id="detailAdd" type="button">Add to Cart</button><a class="buy" href="https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="detail-contact">Krishna Telecom & Electronics · Simalwara, Rajasthan</p></div></div>';
+
+      if(frames.length){
+        let frame=0,autoTimer=null,lastX=null,dragDistance=0;
+        const photo=document.getElementById('kt360Image'),count=document.getElementById('kt360Count'),range=document.getElementById('kt360Range'),stage=photo.parentElement;
+        const showFrame=n=>{frame=(n+frames.length)%frames.length;photo.src=frames[frame];count.textContent='Photo '+(frame+1)+' / '+frames.length;range.value=frame;};
+        const stopAuto=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;}};
+        document.getElementById('kt360Prev').addEventListener('click',()=>{stopAuto();showFrame(frame-1);});
+        document.getElementById('kt360Next').addEventListener('click',()=>{stopAuto();showFrame(frame+1);});
+        document.getElementById('kt360Auto').addEventListener('click',()=>{stopAuto();autoTimer=setInterval(()=>showFrame(frame+1),700);});
+        document.getElementById('kt360Stop').addEventListener('click',stopAuto);
+        range.addEventListener('input',()=>{stopAuto();showFrame(Number(range.value));});
+        stage.addEventListener('pointerdown',e=>{lastX=e.clientX;dragDistance=0;stage.setPointerCapture(e.pointerId);stopAuto();});
+        stage.addEventListener('pointermove',e=>{if(lastX===null)return;dragDistance+=e.clientX-lastX;lastX=e.clientX;while(Math.abs(dragDistance)>=28){const direction=dragDistance<0?1:-1;showFrame(frame+direction);dragDistance-=Math.sign(dragDistance)*28;}});
+        const release=()=>{lastX=null;dragDistance=0;};
+        stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);
+      }
       document.getElementById('detailAdd').addEventListener('click',()=>{const stored=JSON.parse(localStorage.getItem('kt-cart')||'[]');const row=stored.find(x=>x.id===p.id);row?row.qty++:stored.push({id:p.id,qty:1});localStorage.setItem('kt-cart',JSON.stringify(stored));toast('Added to cart. Open the catalogue to view your cart.');});
     }
   } catch(error) {
