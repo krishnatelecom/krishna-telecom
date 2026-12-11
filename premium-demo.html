@@ -110,6 +110,63 @@ footer{border-color:#263750;color:#8fa4c2}
 }
 @media(prefers-reduced-motion:reduce){body:before{display:none}}
 
+
+/* BRIGHT LIGHT SHOW — VIVID PREMIUM THEME */
+:root{--bg:#f4f8ff;--ink:#101a35;--red:#246bff;--muted:#53627f;--line:#d5e1f5;--white:#ffffff}
+html,body{background:#f4f8ff;color:#101a35}
+body{background:radial-gradient(ellipse at 8% 8%,#c9f4ff 0,transparent 27%),radial-gradient(ellipse at 92% 18%,#e3d5ff 0,transparent 28%),linear-gradient(135deg,#f8fbff,#edf4ff 55%,#f8f5ff)}
+.announce{background:linear-gradient(90deg,#153ee8,#6a43f5,#00aeea);color:#fff}
+.nav{background:#f8fbffdf;border-bottom:1px solid #d5e1f5}
+.monogram{background:linear-gradient(135deg,#00d5ff,#4169ff 55%,#a34dff);color:white;box-shadow:0 0 28px #4a8dff66}
+.logo small,.hero-copy p,.hero-foot span,.section-top p,.story-copy p,.contact p{color:#596985}
+.eyebrow,.category small,.feature-caption small,.mini-caption small{color:#315fff}
+.navaction{border-color:#376bff;color:#244bd4}
+.hero-art{background:linear-gradient(135deg,#c5f5ff 0%,#dce5ff 45%,#f0dfff 100%);border:1px solid #a8caff;box-shadow:0 28px 85px #5c8cff38,0 0 0 8px #ffffff99;isolation:isolate}
+.hero-art:before{background:radial-gradient(circle,#ffffff 0,#d7f6ff 35%,#c6cfff 66%,#d9c7ff 100%);box-shadow:0 0 90px #668aff66}
+.art-label,.art-no{color:#253b77}
+.art-note{background:linear-gradient(120deg,#00c9f2,#3b65ff 55%,#9a4dff);color:#fff;box-shadow:0 12px 34px #526bff55}
+.ribbon{background:linear-gradient(90deg,#00c7ec,#3567ff,#9251ff,#ff55a5,#00c7ec);background-size:250% 100%;animation:rainbowRibbon 9s linear infinite;color:#fff}
+.category{background:linear-gradient(145deg,#fff,#e8f4ff);border:1px solid #d4e4ff;color:#101a35;box-shadow:0 12px 35px #557acb12}
+.category:nth-child(2){background:linear-gradient(145deg,#fff,#f0eaff)}
+.category:nth-child(3){background:linear-gradient(145deg,#fff,#e3fbff)}
+.category:nth-child(4){background:linear-gradient(145deg,#fff,#fff0f7)}
+.category .symbol{color:#9bb7ee}
+.category p,.mini-caption p{color:#62718b}
+.featured{background:linear-gradient(125deg,#101a38,#192d62 50%,#321d68);color:#f7faff;border-top:1px solid #5d7dff;border-bottom:1px solid #8b6cff}
+.featured .section-top p{color:#c4d4ff}
+.featured .eyebrow{color:#68eaff}
+.feature-main,.mini-feature,.mini-feature:nth-child(2){background:linear-gradient(145deg,#f2f7ff,#dceaff 60%,#f0e5ff);color:#111c3a;border:1px solid #9bbcff}
+.story-art{background:linear-gradient(135deg,#06c8e9,#4266ff 55%,#9a4dff);box-shadow:0 25px 70px #4a6dff44}
+.story-art:after{color:#ffffff30}
+.contact{background:linear-gradient(115deg,#e0f8ff,#e8eaff 52%,#f6e5ff);border:1px solid #c3d6ff;box-shadow:0 25px 70px #6587d522}
+.primary{background:linear-gradient(110deg,#00c8ed,#326bff 55%,#944fff);color:#fff;box-shadow:0 9px 28px #426bff44}
+.primary:hover{background:linear-gradient(110deg,#ff58a6,#8b4dff,#00bde9);color:white}
+.textlink{border-color:#8da7d5;color:#294b9c}
+footer{border-color:#d5e1f5;color:#687995}
+.brandline{border-color:#d5e1f5}.brandline p{color:#71819c}.brandline strong{color:#253b77}
+.navlinks a:after{background:#426bff}
+.hero-art:after{content:"";position:absolute;inset:-65% -30%;z-index:5;pointer-events:none;background:linear-gradient(105deg,transparent 38%,#ffffff00 43%,#ffffffd9 49%,#75eaffb8 51%,#ffffff00 57%,transparent 62%);transform:translateX(-85%) rotate(12deg);animation:laserSweep 4.2s ease-in-out infinite}
+.hero-art{overflow:hidden}
+.hero-art .tv,.hero-art .fridge,.hero-art .washer{filter:drop-shadow(0 20px 17px #395ca455)}
+.category,.feature-main,.mini-feature{position:relative;overflow:hidden}
+.category:before,.feature-main:before,.mini-feature:before{content:"";position:absolute;inset:-80% -45%;z-index:4;pointer-events:none;background:linear-gradient(110deg,transparent 43%,#ffffff00 47%,#ffffffdc 50%,#a8f3ffb8 52%,transparent 58%);transform:translateX(-80%) rotate(12deg);transition:none}
+.category:hover:before,.feature-main:hover:before,.mini-feature:hover:before{animation:cardLightPass 1s ease-out}
+.category:hover,.feature-main:hover,.mini-feature:hover{border-color:#5794ff;box-shadow:0 22px 55px #497cff38,0 0 24px #64dfff33}
+.primary{position:relative;overflow:hidden}
+.primary:after{background:linear-gradient(110deg,transparent 20%,#ffffffb8 48%,transparent 72%);animation:buttonGleam 3.2s ease-in-out infinite}
+.story-art{overflow:hidden}
+.story-art:before{content:"";position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 42%,#ffffff55 50%,transparent 58%);animation:laserSweep 5.5s ease-in-out infinite;pointer-events:none}
+body:before,body:after{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;filter:blur(38px);opacity:.55}
+body:before{background:conic-gradient(from 20deg at 25% 30%,transparent 0 18%,#6eeaff55 22%,transparent 30% 55%,#a58aff55 61%,transparent 70%);animation:ambientOrbit 18s linear infinite}
+body:after{background:radial-gradient(ellipse at 70% 30%,#ff72c533,transparent 28%),radial-gradient(ellipse at 25% 75%,#00d5ff33,transparent 32%);animation:ambientPulse 8s ease-in-out infinite alternate}
+@keyframes laserSweep{0%,18%{transform:translateX(-90%) rotate(12deg);opacity:0}28%{opacity:1}65%,100%{transform:translateX(90%) rotate(12deg);opacity:0}}
+@keyframes cardLightPass{from{transform:translateX(-85%) rotate(12deg)}to{transform:translateX(85%) rotate(12deg)}}
+@keyframes buttonGleam{0%,45%{transform:translateX(-140%)}75%,100%{transform:translateX(140%)}}
+@keyframes rainbowRibbon{to{background-position:250% 0}}
+@keyframes ambientOrbit{to{transform:rotate(360deg)}}
+@keyframes ambientPulse{from{transform:scale(.94);opacity:.35}to{transform:scale(1.08);opacity:.72}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}.hero-art:after,.story-art:before,.primary:after{animation:none}}
+
 </style></head><body>
 <div class="announce">Krishna Telecom & Electronics · Simalwara · Thoughtfully chosen technology</div>
 <header class="nav"><div class="shell navin"><a class="logo" href="#"><span class="monogram">K</span><span>KRISHNA TELECOM<small>&amp; ELECTRONICS</small></span></a><nav class="navlinks"><a href="#collections">Collections</a><a href="#edit">The Edit</a><a href="#story">Our Store</a></nav><a class="navaction" href="#contact">Visit us ↗</a></div></header>
