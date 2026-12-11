@@ -114,3 +114,6 @@ footer{background:linear-gradient(110deg,#152b62,#263b91 55%,#542d8c);color:#eef
 @keyframes ktAmbient{to{transform:rotate(360deg)}}
 @keyframes ktRainbow{to{background-position:240% 0}}
 @media(prefers-reduced-motion:reduce){.top-announce,.hero:before,.hero:after,.hero-art:before,.hero-art:after,.hero-art .hero-image img,.primary-button:after,.category-tile:after,.product-card:after,.product-photo img,.contact:before{animation:none!important;transition:none!important}}
+
+/* Original-store scroll reveal */
+@media(prefers-reduced-motion:no-preference){.kt-scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}.kt-scroll-reveal.kt-visible{opacity:1;transform:none}}
