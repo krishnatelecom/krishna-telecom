@@ -55,6 +55,61 @@ footer{padding:26px 0;border-top:1px solid var(--line);font-size:8px;color:#777;
 @keyframes letterDrift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){.hero-copy .eyebrow,.hero h1,.hero-copy>p,.hero-actions,.hero-foot,.hero-art,.tv,.fridge,.washer,.art-note{animation:none!important}.hero-art:after{display:none}}
 
+
+/* MIDNIGHT LUXE THEME + MOTION */
+:root{--bg:#080e1b;--ink:#f3f6ff;--red:#66d9ff;--muted:#9aa9c2;--line:#263750;--white:#111d31}
+html,body{background:var(--bg);color:var(--ink)}
+body{background:radial-gradient(ellipse at 78% 8%,#152b4c 0,transparent 32%),radial-gradient(ellipse at 8% 48%,#101c35 0,transparent 34%),#080e1b}
+.announce{background:#050914;color:#b9c8df;border-bottom:1px solid #20334d}
+.nav{background:#080e1be8;border-bottom:1px solid #263750}
+.monogram{background:linear-gradient(135deg,#75e3ff,#5376ff);color:#07101f;box-shadow:0 0 24px #54cfff55}
+.logo small,.hero-copy p,.hero-foot span,.section-top p,.story-copy p,.contact p{color:#a5b4cc}
+.navaction{border-color:#66d9ff;color:#d9f6ff}
+.hero-art{background:linear-gradient(145deg,#172a46,#0c1527 68%,#142640);border:1px solid #34506f;box-shadow:0 28px 90px #0008,0 0 55px #3aaeff12}
+.hero-art:before{background:radial-gradient(circle,#27476d 0,#172d4c 54%,#14223a 70%);box-shadow:0 0 90px #48bfff26}
+.art-label,.art-no{color:#c9e8ff}
+.art-note{background:linear-gradient(135deg,#6ce2ff,#5878ff);color:#06101f;box-shadow:0 10px 35px #50cfff35}
+.ribbon{background:linear-gradient(90deg,#3c68e8,#4bd7ee,#6b66f5);color:#06101c}
+.section{position:relative}
+.eyebrow,.category small,.feature-caption small,.mini-caption small{color:#65d9ff}
+.category{background:linear-gradient(145deg,#14243b,#0e192b);border:1px solid #2a405e;color:#f1f6ff}
+.category:nth-child(2),.category:nth-child(3),.category:nth-child(4){background:linear-gradient(145deg,#172b45,#101b30)}
+.category .symbol{color:#52799e}
+.category p,.mini-caption p{color:#a1b3cd}
+.category:hover,.feature-main:hover,.mini-feature:hover{border-color:#5ddcff;box-shadow:0 20px 55px #168bc533,0 0 0 1px #62d9ff22}
+.featured{background:linear-gradient(140deg,#070d19,#0d1930 55%,#09101e);border-top:1px solid #20344f;border-bottom:1px solid #20344f}
+.feature-main,.mini-feature,.mini-feature:nth-child(2){background:linear-gradient(145deg,#1b2c43,#111d31);color:#f2f6ff;border:1px solid #2b4361}
+.story-art{background:linear-gradient(145deg,#3159cb,#202d68 60%,#121d39);box-shadow:0 25px 70px #0005}
+.story-art:after{color:#ffffff12}
+.contact{background:linear-gradient(120deg,#142844,#101a2e);border:1px solid #2a4565;box-shadow:0 25px 70px #0004}
+.primary{background:linear-gradient(110deg,#5edcff,#627cff);color:#07101e;box-shadow:0 8px 26px #45caff22}
+.primary:hover{background:linear-gradient(110deg,#8beaff,#9a9aff);color:#07101e}
+.textlink{border-color:#52708e;color:#d7e9ff}
+footer{border-color:#263750;color:#8fa4c2}
+.brandline{border-color:#263750}.brandline p{color:#8fa4c2}.brandline strong{color:#dceaff}
+.navlinks a:after{background:#66d9ff}
+.hero-art:after{background:linear-gradient(110deg,transparent 35%,#8beaff22 48%,#ffffff55 50%,#8beaff22 52%,transparent 65%);animation:lightSweep 4.8s 1s ease-in-out infinite}
+.hero-art:before{animation:haloBreathe 5s ease-in-out infinite, haloGlow 4s ease-in-out infinite}
+.category,.feature-main,.mini-feature{position:relative;overflow:hidden}
+.category:before,.feature-main:before,.mini-feature:before{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#8ceaff18 48%,transparent 68%);transform:translateX(-120%);transition:transform .8s;z-index:2}
+.category:hover:before,.feature-main:hover:before,.mini-feature:hover:before{transform:translateX(120%)}
+.category:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-80px;top:-80px;background:#52cfff13;filter:blur(2px);transition:all .5s}
+.category:hover:after{right:-25px;top:-25px;width:170px;height:170px}
+.reveal{will-change:transform,opacity}
+.js .reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.js .reveal:not(.shown){filter:blur(4px)}
+.js .reveal.shown{filter:blur(0)}
+@keyframes haloGlow{0%,100%{box-shadow:0 0 35px #58bfff16}50%{box-shadow:0 0 90px #58bfff35}}
+@keyframes ambientPulse{0%,100%{opacity:.22;transform:scale(.96)}50%{opacity:.55;transform:scale(1.04)}}
+@media(prefers-reduced-motion:no-preference){
+ body:before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:-1;background:radial-gradient(circle at 20% 25%,#3867ff12,transparent 28%),radial-gradient(circle at 80% 70%,#40d9ff10,transparent 30%);animation:ambientPulse 10s ease-in-out infinite}
+ .hero-copy .eyebrow{animation:riseIn .8s .08s both}
+ .hero h1{animation:riseIn 1s .18s both}
+ .hero-copy>p{animation:riseIn .9s .32s both}
+ .hero-actions{animation:riseIn .9s .44s both}
+}
+@media(prefers-reduced-motion:reduce){body:before{display:none}}
+
 </style></head><body>
 <div class="announce">Krishna Telecom & Electronics · Simalwara · Thoughtfully chosen technology</div>
 <header class="nav"><div class="shell navin"><a class="logo" href="#"><span class="monogram">K</span><span>KRISHNA TELECOM<small>&amp; ELECTRONICS</small></span></a><nav class="navlinks"><a href="#collections">Collections</a><a href="#edit">The Edit</a><a href="#story">Our Store</a></nav><a class="navaction" href="#contact">Visit us ↗</a></div></header>
