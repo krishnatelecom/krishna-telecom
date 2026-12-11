@@ -117,3 +117,51 @@ footer{background:linear-gradient(110deg,#152b62,#263b91 55%,#542d8c);color:#eef
 
 /* Original-store scroll reveal */
 @media(prefers-reduced-motion:no-preference){.kt-scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}.kt-scroll-reveal.kt-visible{opacity:1;transform:none}}
+
+
+/* SUNRISE POP — bright coral, teal and citrus premium refresh */
+:root{--blue:#ff5a4e;--dark:#123b43;--ink:#18363b;--muted:#637d7d;--line:#d9eeea;--wash:#f2fbf8}
+body{color:#18363b;background:radial-gradient(ellipse at 5% 5%,#d5fff2 0,transparent 30%),radial-gradient(ellipse at 95% 8%,#ffe0d5 0,transparent 32%),linear-gradient(135deg,#f8fffc,#f1fbf8 55%,#fff7ef)}
+.top-announce{background:linear-gradient(100deg,#ff5a4e,#ff9b45,#18c7b2,#286bdb,#ff5a4e);background-size:300% 100%;animation:ktRainbow 9s linear infinite;color:#fff}
+.top-announce a{color:#fff7ce}
+.site-header{background:#ffffffed;border-color:#d9eeea;box-shadow:0 8px 30px #0e786c12}
+.brand>span{background:linear-gradient(135deg,#ff5a4e,#ff9d43 55%,#18bba8);color:#fff;box-shadow:0 0 25px #ff755044}
+.search{border-color:#cfe8e2;background:#f8fffc}.search button{background:linear-gradient(120deg,#ff5a4e,#ff9c43 55%,#19bba9)}
+.cart-button b{background:linear-gradient(135deg,#ff654f,#ffab45);color:#fff}
+.category-nav a:hover{color:#ff5a4e}
+.hero{background:linear-gradient(112deg,#fff0e8 0%,#e1fff6 48%,#e7efff 100%);border-color:#cfeae3;box-shadow:0 22px 65px #ee74501c}
+.hero:before{background:conic-gradient(from 25deg at 48% 50%,transparent 0 22%,#ff9d6b55 27%,transparent 33% 52%,#26d7c055 58%,transparent 65%)}
+.hero:after,.hero-art:after{background:linear-gradient(110deg,transparent 42%,#ffffff00 47%,#ffffffed 50%,#63e8d6bb 52%,transparent 58%)}
+.hero .kicker,.kicker{color:#e45b4e}
+.hero h1{color:#163c40}.hero h1 em{background:linear-gradient(100deg,#ff584d,#ff9e43 48%,#12bba8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero p{color:#567371}.hero-proof{color:#567371}
+.primary-button{background:linear-gradient(110deg,#ff594e,#ff9b42 52%,#17bca9);box-shadow:0 9px 28px #f27b5542}
+.primary-button:hover{box-shadow:0 15px 36px #ed765455}
+.hero-art{background:radial-gradient(circle at 50% 42%,#fff 0,#e1fff5 35%,#ffe5d9 72%,#e9f0ff 100%);box-shadow:0 18px 55px #e77b5540,inset 0 0 45px #fff}
+.hero-art:before{background:radial-gradient(circle,#fff9,#ffb18a44 42%,#45dfcb38 62%,transparent 74%)}
+.hero-art>div{border-color:#d4eee7;box-shadow:0 18px 34px #347b7430}
+.hero-stamp{background:linear-gradient(135deg,#ff654f,#ffbd55);color:#18363b;box-shadow:0 0 0 6px #ffffffa8,0 10px 30px #ed765544}
+.benefits{border-color:#d6eee7;background:#ffffffdb;box-shadow:0 10px 30px #22a58b12}
+.benefits b{background:linear-gradient(135deg,#d8fff4,#ffe4d9);color:#e65b4d}
+.category-tile{background:linear-gradient(145deg,#fff,#e6fff7);border-color:#d9eee7}
+.category-tile:nth-child(3n+2){background:linear-gradient(145deg,#fff,#fff0e7)}
+.category-tile:nth-child(3n){background:linear-gradient(145deg,#fff,#eaf0ff)}
+.category-tile:hover{border-color:#ff9b79;box-shadow:0 18px 38px #ef79552b}
+.category-tile:after{background:linear-gradient(110deg,transparent 43%,#fff 49%,#b8fff0 52%,transparent 58%)}
+.shop .section-head h2,.section-head h2{color:#183d40}
+.filters{border-color:#d9eee7;box-shadow:0 8px 24px #27a88e0c}
+.filters select{border-color:#d4e9e3}
+.product-card{border-color:#dcece7;background:linear-gradient(155deg,#fff,#f7fffc)}
+.product-card:hover{border-color:#ffad91;box-shadow:0 22px 45px #e9785425,0 0 22px #52d8c222}
+.product-card:after{background:linear-gradient(110deg,transparent 43%,#fff 50%,#baffed 52%,transparent 58%)}
+.product-photo{background:linear-gradient(145deg,#edfff9,#fff 55%,#fff0e9)}
+.tag{background:#e2fff6;color:#138c7d}.price{color:#e65c4f}
+.add{border-color:#bfe8de;background:#effff9;color:#137c70}
+.buy{background:linear-gradient(110deg,#ff5a4e,#ff9843 55%,#13b8a5)}
+.buy:hover{background:linear-gradient(110deg,#13b8a5,#286bdb)}
+.contact{background:linear-gradient(115deg,#dffff5,#fff0e5 52%,#e9efff)}
+.contact-inner h2{color:#183d40}
+footer{background:linear-gradient(110deg,#123b43,#126b68 55%,#3159a6);color:#effffb}
+.footer-brand>span{background:linear-gradient(135deg,#ff5a4e,#ffad48);color:#fff}
+.copyright{color:#c8e7df;border-color:#ffffff30}
+@media(prefers-reduced-motion:reduce){.top-announce,.hero:before,.hero:after,.hero-art:before,.hero-art:after{animation:none!important}}
