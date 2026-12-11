@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive 3D Demo | Krishna Telecom</title>
+<style>
+:root{--ink:#172033;--muted:#687386;--blue:#155eef;--line:#e5eaf2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:#101828;color:white;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.2px}.tag{font-size:12px;color:#c8d5ea;border:1px solid #42516b;padding:6px 10px;border-radius:20px}
+main{max-width:1120px;margin:34px auto;padding:0 20px}.intro{text-align:center;margin-bottom:26px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.intro h1{font-size:clamp(27px,4vw,42px);margin:10px 0}.intro p{color:var(--muted);margin:0 auto;max-width:650px;line-height:1.6}
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:22px;align-items:stretch}
+.viewer,.details{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #1720330b}
+.viewer{padding:22px;display:flex;flex-direction:column;min-height:530px}.viewer-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.viewer-top strong{font-size:14px}.hint{font-size:12px;color:var(--muted)}
+.stage{flex:1;min-height:350px;display:grid;place-items:center;perspective:1000px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#e7edf7 0, #f8faff 52%,#fff 78%);border-radius:16px;margin:16px 0;touch-action:pan-y}
+.machine-wrap{width:250px;height:340px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.machine{position:absolute;inset:0;border-radius:20px 20px 14px 14px;background:linear-gradient(105deg,#cbd2dc,#f9fbfd 18%,#dce2e9 56%,#aeb8c5);border:1px solid #aab4c1;box-shadow:inset 9px 0 12px #fff9,inset -10px 0 14px #68758933,0 22px 28px #29364c24}
+.machine:before{content:"";position:absolute;left:14px;right:14px;top:18px;height:48px;border-radius:8px;background:linear-gradient(#fdfefe,#d7dee7);border:1px solid #b7c1ce;box-shadow:inset 0 2px 5px #fff}
+.brandmark{position:absolute;top:32px;left:27px;font-size:10px;font-weight:900;letter-spacing:1px;color:#475467}
+.display{position:absolute;right:25px;top:29px;width:55px;height:25px;background:#172536;border-radius:4px;color:#a8e6ff;font:10px monospace;display:grid;place-items:center}
+.knob{position:absolute;right:91px;top:27px;width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#fff,#8793a3);border:3px solid #8994a3;box-shadow:0 1px 4px #33415566}
+.lower{position:absolute;left:15px;right:15px;bottom:13px;height:8px;border-radius:5px;background:#9ba6b4}
+.door-ring{position:absolute;width:166px;height:166px;left:42px;top:111px;border-radius:50%;background:linear-gradient(145deg,#f9fbfd,#8b97a6 65%,#e9edf2);border:8px solid #aab4c1;box-shadow:inset 0 0 0 4px #f8fafc,0 4px 8px #34405444}
+.drum{position:absolute;inset:13px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#35485d 0,#162536 50%,#091321 72%);border:4px solid #657386;overflow:hidden}
+.drum:before{content:"";position:absolute;inset:15px;border-radius:50%;border:2px dashed #8c9bac88;box-shadow:inset 0 0 20px #000}
+.drum:after{content:"";position:absolute;width:50px;height:50px;left:calc(50% - 25px);top:calc(50% - 25px);border-radius:50%;background:radial-gradient(circle,#8192a5,#293a4e 70%);border:2px solid #a7b3c2}
+.door{position:absolute;z-index:3;left:40px;top:109px;width:170px;height:170px;border-radius:50%;transform-origin:8% 50%;transform:rotateY(0deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);background:radial-gradient(circle at 38% 35%,#faffffcc 0 16%,#9eb2c8aa 30%,#33465c 65%,#d7e0e9 70%,#8a97a7 76%,#e9eef4 81%);border:7px solid #c3ccd7;box-shadow:inset 0 0 12px #fff9,0 5px 12px #34405455;backface-visibility:visible}
+.door:after{content:"";position:absolute;inset:11px;border-radius:50%;border:2px solid #ffffff80;box-shadow:inset 0 0 18px #13223888}
+.machine-wrap.open .door{transform:rotateY(-68deg) translateZ(22px)}
+.machine-wrap.spin{animation:turn 2.8s ease-in-out}@keyframes turn{0%{transform:rotateY(0)}45%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.shadow{position:absolute;width:260px;height:22px;bottom:-13px;left:-5px;border-radius:50%;background:#34405420;filter:blur(9px);transform:rotateX(70deg)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{border:0;border-radius:11px;padding:12px 16px;font-weight:750;cursor:pointer;font-size:13px;transition:.2s}
+button.primary{background:var(--blue);color:white}button.secondary{background:#edf2f8;color:#243247}button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.details{padding:27px}.pill{display:inline-block;background:#eef4ff;color:#175cd3;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}.details h2{font-size:25px;margin:15px 0 8px}.details p{color:var(--muted);line-height:1.65;font-size:14px}.feature{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.feature:last-of-type{border:0}.feature b{display:block;font-size:13px}.feature span{font-size:12px;color:var(--muted);display:block;margin-top:4px}.dot{width:30px;height:30px;flex:none;border-radius:9px;background:#eff4ff;color:#175cd3;display:grid;place-items:center;font-weight:900}
+.note{margin-top:20px;padding:13px 14px;border-radius:12px;background:#fff8e7;color:#805b12;font-size:12px;line-height:1.55}
+footer{text-align:center;color:#8791a2;font-size:12px;padding:26px 15px}
+@media(max-width:760px){main{margin:22px auto}.demo{grid-template-columns:1fr}.viewer{min-height:490px;padding:15px}.stage{min-height:330px}.details{padding:22px}.machine-wrap{transform:scale(.88)}.machine-wrap.spin{animation:turnMobile 2.8s ease-in-out}@keyframes turnMobile{0%{transform:scale(.88) rotateY(0)}45%{transform:scale(.88) rotateY(180deg)}100%{transform:scale(.88) rotateY(360deg)}}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">KRISHNA TELECOM <span style="font-weight:400;color:#c8d5ea">& ELECTRONICS</span></div><span class="tag">INTERACTIVE DEMO</span></header>
+<main>
+<section class="intro"><div class="eyebrow">Premium product experience</div><h1>Explore it before you buy it.</h1><p>Try this sample washing-machine experience. Rotate the product and open its door to preview how an interactive 3D product page could work.</p></section>
+<section class="demo">
+<div class="viewer">
+<div class="viewer-top"><strong>Interactive product viewer</strong><span class="hint">Sample concept · not a real model</span></div>
+<div class="stage" id="stage" aria-label="Washing machine product demo">
+<div class="machine-wrap" id="machine">
+<div class="machine"><span class="brandmark">KRISHNA</span><span class="display">00:45</span><span class="knob"></span><div class="door-ring"><div class="drum"></div></div><div class="lower"></div></div>
+<div class="door" aria-hidden="true"></div><div class="shadow"></div>
+</div></div>
+<div class="controls">
+<button class="primary" id="doorBtn" type="button">Open door</button>
+<button class="secondary" id="rotateBtn" type="button">↻ Rotate 360°</button>
+<button class="secondary" id="resetBtn" type="button">Reset view</button>
+</div>
+</div>
+<aside class="details">
+<span class="pill">3D EXPERIENCE PREVIEW</span><h2>Front Load Washing Machine</h2><p>A sample interactive concept for the Krishna Telecom catalogue. The final experience would use the exact model's approved 3D asset.</p>
+<div class="feature"><div class="dot">↻</div><div><b>360° product rotation</b><span>Explore the product from different sides.</span></div></div>
+<div class="feature"><div class="dot">↗</div><div><b>Open and close interaction</b><span>Tap the door control to reveal the drum area.</span></div></div>
+<div class="feature"><div class="dot">＋</div><div><b>Room for more details</b><span>Zoom, hotspots and drawer interactions can be added with a real 3D model.</span></div></div>
+<div class="note"><b>Demo limitation:</b> This is a lightweight visual prototype, not an exact manufacturer 3D model. Realistic rotation and moving parts require a licensed or custom-made model for each product. Existing catalogue photos are not changed by this demo.</div>
+</aside>
+</section>
+</main>
+<footer>Krishna Telecom & Electronics · Interactive feature concept</footer>
+<script>
+const machine=document.getElementById('machine');
+const doorBtn=document.getElementById('doorBtn');
+const rotateBtn=document.getElementById('rotateBtn');
+let opened=false;
+doorBtn.addEventListener('click',()=>{opened=!opened;machine.classList.toggle('open',opened);doorBtn.textContent=opened?'Close door':'Open door';});
+rotateBtn.addEventListener('click',()=>{machine.classList.remove('spin');void machine.offsetWidth;machine.classList.add('spin');rotateBtn.textContent='Rotating…';setTimeout(()=>{machine.classList.remove('spin');rotateBtn.textContent='↻ Rotate 360°';},2900);});
+document.getElementById('resetBtn').addEventListener('click',()=>{opened=false;machine.classList.remove('open','spin');doorBtn.textContent='Open door';rotateBtn.textContent='↻ Rotate 360°';});
+</script>
+</body></html>
