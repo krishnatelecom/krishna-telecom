@@ -329,3 +329,52 @@ footer{background:#102c52;color:#e8f0f8}
  .hero-slide,.slide-copy,.slide-visual img,.slide-visual:before,.slide-orbit{animation:none!important;transition:none!important}
  .hero-slide{transform:none!important}
 }
+
+
+/* Storefront upgrades — wishlist and product comparison */
+.feature-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 18px;padding:12px 14px;border:1px solid #e1e9f1;border-radius:10px;background:#fff}
+.feature-toolbar-button,.feature-action{border:1px solid #d5e1ec;border-radius:7px;background:#f7faff;color:#174ea6;font-weight:800;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
+.feature-toolbar-button{padding:9px 13px;font-size:12px}
+.feature-toolbar-button:hover,.feature-action:hover{transform:translateY(-1px);border-color:#8eabc8}
+.feature-toolbar-button.active,.feature-action.is-saved{background:#fff0f2;border-color:#ffc7d0;color:#c12d54}
+.feature-action.is-compared{background:#eaf4ff;border-color:#9dc3e8;color:#174ea6}
+.feature-hint{color:#708197;font-size:11px;flex:1}
+.compare-dialog{width:min(980px,calc(100% - 24px));max-width:980px;padding:26px;border:1px solid #dce6ef;border-radius:14px}
+.compare-dialog::backdrop{background:#10223899}
+.compare-heading h2{margin:6px 0;color:#172f4d}
+.compare-heading p{margin:0 0 18px;color:#687b90;font-size:12px}
+.compare-table-wrap{overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse;font-size:12px}
+.compare-table th,.compare-table td{padding:12px;text-align:left;vertical-align:top;border:1px solid #e2eaf1;min-width:130px}
+.compare-table thead th{background:#edf4fb;color:#174ea6}
+.compare-table tbody th{background:#f7f9fc;color:#314b65;min-width:105px}
+@media(max-width:650px){.feature-toolbar{gap:8px}.feature-hint{flex-basis:100%;order:3}.feature-action{font-size:9px;padding:7px 5px}.actions{grid-template-columns:1fr 1fr}.compare-dialog{padding:18px 12px}}
+
+/* Phase 2: smart filters, recently viewed and transparent stock status */
+.filters{flex-wrap:wrap}
+.filters select{max-width:100%;flex:1 1 150px}
+.stock-note{display:block;margin:5px 0 2px;color:#8a6428;font-size:10px;font-weight:800}
+@media(max-width:650px){.filters select{flex:1 1 44%;min-width:0;font-size:11px}.filters button{margin-left:0}}
+
+/* Phase 3: festival offers, configurable flash-sale timer and brand showcase */
+.kt-promo-hub,.kt-brand-section{margin:34px auto 0}
+.kt-promo-heading{margin-bottom:16px}
+.kt-promo-heading h2{margin:7px 0;color:#142d4c;font-size:clamp(23px,3vw,32px);letter-spacing:-.7px}
+.kt-promo-heading p{margin:0;color:#687b90;font-size:13px}
+.kt-promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kt-festival-card,.kt-flash-card{position:relative;overflow:hidden;min-height:205px;padding:26px;border:1px solid #dce7ef;border-radius:16px;box-shadow:0 12px 30px #173b570d;animation:ktPromoFloat 7s ease-in-out infinite}
+.kt-festival-card{background:linear-gradient(125deg,#e8f5ff,#f5efff)}
+.kt-flash-card{background:linear-gradient(125deg,#fff3e8,#fff8df);animation-delay:-3.5s}
+.kt-promo-tag{display:inline-flex;padding:6px 10px;border-radius:30px;background:#ffffffc9;color:#174ea6;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.kt-festival-card h3,.kt-flash-card h3{margin:13px 0 7px;color:#173654;font-size:21px}
+.kt-festival-card p,.kt-flash-card p{max-width:470px;color:#61758a;font-size:12px;line-height:1.65}
+.kt-festival-card>a,.kt-flash-card>a{display:inline-block;margin-top:8px;color:#174ea6;font-size:12px;font-weight:900}
+.kt-countdown{display:flex;align-items:center;gap:9px;margin:13px 0}
+.kt-countdown span{display:grid;min-width:48px;padding:8px 7px;border:1px solid #f0d7b7;border-radius:8px;background:#fff;color:#173654;text-align:center}
+.kt-countdown b{font-size:19px;font-variant-numeric:tabular-nums}.kt-countdown small{font-size:8px;color:#7a8795;letter-spacing:1px}.kt-countdown i{font-style:normal;font-weight:900;color:#9b7146}
+.kt-brand-list{display:flex;flex-wrap:wrap;gap:10px}
+.kt-brand-pill{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:13px 18px;border:1px solid #dce6ef;border-radius:10px;background:#fff;color:#23425f;font-size:12px;font-weight:900;box-shadow:0 5px 16px #173b5708;transition:transform .22s,border-color .22s,box-shadow .22s}
+.kt-brand-pill:hover{transform:translateY(-4px);border-color:#80b5d4;box-shadow:0 12px 22px #173b5715}
+@keyframes ktPromoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:650px){.kt-promo-grid{grid-template-columns:1fr}.kt-festival-card,.kt-flash-card{min-height:0;padding:21px}.kt-brand-pill{flex:1 1 28%;min-width:0;padding:12px 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.kt-festival-card,.kt-flash-card,.kt-brand-pill{animation:none!important;transition:none!important}}
