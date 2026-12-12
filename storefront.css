@@ -431,3 +431,9 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
  .kt-sunday-star{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.kt-sunday-blast-ribbon:before,.kt-sunday-star{animation:none!important}}
+
+
+/* Urgent countdown: highlight all timer digits in red during the final 12 hours */
+.kt-countdown.kt-countdown-urgent b{color:#e11d48!important;text-shadow:0 0 10px #fb718566,0 0 22px #e11d4840;animation:ktUrgentPulse 1.15s ease-in-out infinite}
+@keyframes ktUrgentPulse{0%,100%{opacity:1}50%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.kt-countdown.kt-countdown-urgent b{animation:none}}
