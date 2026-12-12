@@ -71,6 +71,7 @@ function initFlashSaleTimer(){
    ?'Our Sunday sale day is here! Contact the store to confirm available deals, models and prices.'
    :'Countdown to the next sale or seasonal occasion. Big Blast Sale returns every Sunday; ask the store to confirm offers.';
   const left=Math.max(0,current.time-now);
+  if(clock)clock.classList.toggle('kt-countdown-urgent',left<=12*60*60*1000);
   const put=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')};
   put('flashHours',Math.floor(left/3600000));
   put('flashMinutes',Math.floor(left%3600000/60000));
