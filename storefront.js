@@ -23,7 +23,52 @@ function save(){localStorage.setItem('kt-cart',JSON.stringify(cart));renderCart(
 function get(id){return products.find(p=>p.id===id)}
 function buildCategoryTiles(){const root=$('#categoryTiles');if(!root)return;const names=['Refrigerators','LED TVs','Washing Machines','Air Conditioners','Water Purifiers','Mixer Grinders','Microwave Ovens','Air Coolers','Irons','Induction Cooktops','Air Fryers','Air Purifiers','Hand Blenders','Hand Mixers','Vacuum Cleaners','Coffee Machines','Juicers','Kettles','Hair Dryers'];root.innerHTML=names.map(name=>{const p=products.find(item=>item.category===name);if(!p)return '';return '<a class="category-tile" href="category.html?category='+encodeURIComponent(name)+'"><img src="'+esc(categoryImages[name])+'" alt="'+esc(name)+'" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+esc(name)+'</strong></a>'}).join('')}
 function initBrandShowcase(){const root=document.getElementById('brandShowcase');if(!root)return;root.innerHTML=brands.map(brand=>'<a class="kt-brand-pill" href="index.html#shop" aria-label="Browse '+esc(brand)+' products"><span>'+esc(brand)+'</span></a>').join('')}
-function initFlashSaleTimer(){const card=document.querySelector('[data-sale-ends]');if(!card)return;const end=Date.parse(card.getAttribute('data-sale-ends')||'');if(!Number.isFinite(end))return;const status=document.getElementById('flashSaleStatus'),clock=document.getElementById('flashSaleCountdown');if(status)status.textContent='This store offer is ending soon:';if(clock)clock.hidden=false;const tick=()=>{const left=Math.max(0,end-Date.now());const put=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')};put('flashHours',Math.floor(left/3600000));put('flashMinutes',Math.floor(left%3600000/60000));put('flashSeconds',Math.floor(left%60000/1000));if(left<=0){if(status)status.textContent='This offer period has ended. Contact the store for current offers.';if(clock)clock.hidden=true;return false}return true};if(tick()){const timer=setInterval(()=>{if(!tick())clearInterval(timer)},1000)}}
+function initFlashSaleTimer(){
+ const card=document.querySelector('[data-sale-ends]');
+ if(!card)return;
+ const status=document.getElementById('flashSaleStatus');
+ const clock=document.getElementById('flashSaleCountdown');
+ const title=card.querySelector('h3');
+ const events=[
+  {month:12,day:25,name:'Christmas Season'},
+  {month:1,day:1,name:'New Year'},
+  {month:1,day:14,name:'Makar Sankranti'},
+  {month:1,day:26,name:'Republic Day'},
+  {month:3,day:1,name:'Summer Appliance Season'},
+  {month:6,day:1,name:'Monsoon Season'},
+  {month:8,day:15,name:'Independence Day'},
+  {month:10,day:1,name:'Festive Season'}
+ ];
+ function nextEvent(now){
+  const istOffset=330*60*1000;
+  const istYear=new Date(now.getTime()+istOffset).getUTCFullYear();
+  const choices=[];
+  for(let year=istYear;year<=istYear+1;year++){
+   events.forEach(event=>{
+    const target=Date.UTC(year,event.month-1,event.day)-istOffset;
+    if(target>now.getTime())choices.push({name:event.name,time:target});
+   });
+  }
+  choices.sort((a,b)=>a.time-b.time);
+  return choices[0];
+ }
+ if(clock)clock.hidden=false;
+ let current=null;
+ function tick(){
+  const now=Date.now();
+  if(!current||current.time<=now)current=nextEvent(new Date(now));
+  if(!current)return;
+  if(title)title.textContent='Next up: '+current.name;
+  if(status)status.textContent='Countdown to our next occasion in India. Please contact the store to confirm any active offers.';
+  const left=Math.max(0,current.time-now);
+  const put=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')};
+  put('flashHours',Math.floor(left/3600000));
+  put('flashMinutes',Math.floor(left%3600000/60000));
+  put('flashSeconds',Math.floor(left%60000/1000));
+ }
+ tick();
+ setInterval(tick,1000);
+}
 function buildFilters(){$('#specFilter').innerHTML='<option value="">All features</option>'+[...new Set(products.flatMap(p=>p.specs||[]))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');$('#categoryNav').innerHTML='<a href="index.html#shop">All products</a>'+categories.map(c=>`<a href="category.html?category=${encodeURIComponent(c)}">${c}</a>`).join('');$('#categoryFilter').innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option>${c}</option>`).join('');$('#brandFilter').innerHTML='<option value="">All brands</option>'+brands.map(b=>`<option>${b}</option>`).join('')}
 function filtered(){const q=$('#searchInput').value.toLowerCase().trim(),cat=$('#categoryFilter').value,brand=$('#brandFilter').value,spec=$('#specFilter').value;let list=products.filter(p=>(!showSavedOnly||wishlist.includes(p.id))&&(!showRecentOnly||recentIds().includes(p.id))&&(!cat||p.category===cat)&&(!brand||p.brand===brand)&&(!spec||(p.specs||[]).includes(spec))&&(!q||`${p.title} ${p.brand} ${p.category} ${p.model||''} ${(p.specs||[]).join(' ')}`.toLowerCase().includes(q)));if(sortMode==='price-low')list.sort((a,b)=>(priceNumber(a)??Infinity)-(priceNumber(b)??Infinity));if(sortMode==='price-high')list.sort((a,b)=>(priceNumber(b)??-1)-(priceNumber(a)??-1));if(sortMode==='name')list.sort((a,b)=>a.title.localeCompare(b.title));return list}
 function card(p){const url='item.html?id='+encodeURIComponent(p.id);return `<article class="product-card"><a class="product-photo" href="${url}" aria-label="View ${esc(p.title)}">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="photo-placeholder">Product photo coming soon</span>'}</a><div class="product-info"><span class="tag">${esc(p.brand)} · ${esc(p.category)}</span><h3><a href="${url}">${esc(p.title)}</a></h3><div class="model">Model: ${esc(p.model)}</div><div class="price">${esc(p.priceLabel)}</div><span class="stock-note">● Availability: confirm with store</span><small>Listed price only · final stock and price confirmation required</small><div class="actions"><button class="add" data-add="${p.id}" type="button">Add to Cart</button><button class="buy" data-buy="${p.id}" type="button">Ask for Best Price</button><button class="feature-action ${wishlist.includes(p.id)?'is-saved':''}" data-wish="${p.id}" type="button" aria-label="Save ${esc(p.title)} to wishlist">${wishlist.includes(p.id)?'♥ Saved':'♡ Wishlist'}</button><button class="feature-action ${compareList.includes(p.id)?'is-compared':''}" data-compare="${p.id}" type="button">${compareList.includes(p.id)?'✓ Comparing':'⇄ Compare'}</button></div></div></article>`}
