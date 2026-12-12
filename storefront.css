@@ -349,3 +349,9 @@ footer{background:#102c52;color:#e8f0f8}
 .compare-table thead th{background:#edf4fb;color:#174ea6}
 .compare-table tbody th{background:#f7f9fc;color:#314b65;min-width:105px}
 @media(max-width:650px){.feature-toolbar{gap:8px}.feature-hint{flex-basis:100%;order:3}.feature-action{font-size:9px;padding:7px 5px}.actions{grid-template-columns:1fr 1fr}.compare-dialog{padding:18px 12px}}
+
+/* Phase 2: smart filters, recently viewed and transparent stock status */
+.filters{flex-wrap:wrap}
+.filters select{max-width:100%;flex:1 1 150px}
+.stock-note{display:block;margin:5px 0 2px;color:#8a6428;font-size:10px;font-weight:800}
+@media(max-width:650px){.filters select{flex:1 1 44%;min-width:0;font-size:11px}.filters button{margin-left:0}}
