@@ -94,4 +94,20 @@
   if(promo && season.key!=='everyday') promo.textContent=season.message+' Offers and prices are confirmed by the store.';
 })();
 </script>
+<script>
+/* Automatic Sunday Big Blast decoration — India calendar */
+(function(){
+  var today=new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Asia/Kolkata'}).format(new Date());
+  if(today!=='Sun') return;
+  var anchor=document.querySelector('.kt-season-ribbon') || document.querySelector('.site-header') || document.querySelector('header');
+  if(!anchor) return;
+  var banner=document.createElement('aside');
+  banner.className='kt-sunday-blast-ribbon';
+  banner.setAttribute('role','note');
+  banner.setAttribute('aria-label','Sunday Big Blast');
+  banner.innerHTML='<span class="kt-sunday-star" aria-hidden="true">✦</span><span class="kt-sunday-blast-copy"><strong>SUNDAY BIG BLAST</strong><small>Sunday shopping spotlight at Krishna Telecom &amp; Electronics</small></span><span class="kt-sunday-star" aria-hidden="true">✦</span>';
+  anchor.insertAdjacentElement('afterend',banner);
+})();
+</script>
+
 </body></html>
