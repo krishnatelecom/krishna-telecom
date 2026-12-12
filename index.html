@@ -68,4 +68,30 @@
  slider.addEventListener('focusin',stop);slider.addEventListener('focusout',start);
  show(0);start();
 })();
-</script></body></html>
+</script><script>
+/* Automatic seasonal storefront decoration — India local calendar */
+(function(){
+  var now=new Date(), month=now.getMonth(), day=now.getDate();
+  var season={key:'everyday',title:'A little something for every home',message:'Explore the latest appliances and ask us about current store offers.',emoji:'✦'};
+  if(month===11 && day>=20 && day<=26) season={key:'christmas',title:'Season of joy at Krishna Telecom',message:'Celebrate the season with thoughtful upgrades for your home.',emoji:'✦'};
+  else if(month===11 && day>=27 || month===0 && day<=3) season={key:'newyear',title:'Welcome the New Year',message:'Start the year with a fresh upgrade for your home.',emoji:'✧'};
+  else if(month===0 && day>=10 && day<=16) season={key:'makar',title:'A bright start to the season',message:'Discover useful home appliances for everyday comfort.',emoji:'☀'};
+  else if(month===0 && day>=20 && day<=27) season={key:'republic',title:'Celebrate the spirit of India',message:'Explore trusted brands and home essentials.',emoji:'✦'};
+  else if(month===2 && day>=5 && day<=20) season={key:'holi',title:'Add more colour to everyday living',message:'Find a home upgrade that makes every day brighter.',emoji:'✿'};
+  else if(month>=3 && month<=5) season={key:'summer',title:'Summer-ready home upgrades',message:'Explore cooling and everyday appliances for the warmer months.',emoji:'☀'};
+  else if(month>=6 && month<=8) season={key:'monsoon',title:'Monsoon home-care season',message:'Explore appliances that make everyday home care easier.',emoji:'❋'};
+  else if(month===9 || month===10) season={key:'diwali',title:'Celebrate brighter moments',message:'Discover festive home upgrades and ask us about current offers.',emoji:'✦'};
+  document.body.classList.add('kt-season-'+season.key);
+  var header=document.querySelector('header');
+  if(header){
+    var ribbon=document.createElement('aside');
+    ribbon.className='kt-season-ribbon';
+    ribbon.setAttribute('role','note');
+    ribbon.innerHTML='<span class="kt-season-spark" aria-hidden="true">'+season.emoji+'</span><span><strong>'+season.title+'</strong><small>'+season.message+'</small></span><span class="kt-season-spark" aria-hidden="true">'+season.emoji+'</span>';
+    header.insertAdjacentElement('afterend',ribbon);
+  }
+  var promo=document.querySelector('.kt-promo-hub .kt-promo-heading p');
+  if(promo && season.key!=='everyday') promo.textContent=season.message+' Offers and prices are confirmed by the store.';
+})();
+</script>
+</body></html>
