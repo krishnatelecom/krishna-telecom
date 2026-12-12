@@ -66,7 +66,7 @@ function initFlashSaleTimer(){
   const now=Date.now();
   if(!current||current.time<=now)current=nextEvent(new Date(now));
   if(!current)return;
-  if(title)title.textContent=current.active?'Sunday Big Blast Sale is ON!':'Next up: '+current.name;
+  if(title)title.textContent=current.active?'Sunday Big Blast Sale is ON!':(current.name==='Sunday Big Blast Sale'?'Sunday Big Blast Sale Starts In':'Next up: '+current.name);
   if(status)status.textContent=current.active
    ?'Our Sunday sale day is here! Contact the store to confirm available deals, models and prices.'
    :'Countdown to the next sale or seasonal occasion. Big Blast Sale returns every Sunday; ask the store to confirm offers.';
