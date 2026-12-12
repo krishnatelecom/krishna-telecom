@@ -29,6 +29,7 @@ function initFlashSaleTimer(){
  const status=document.getElementById('flashSaleStatus');
  const clock=document.getElementById('flashSaleCountdown');
  const title=card.querySelector('h3');
+ const IST=330*60*1000;
  const events=[
   {month:12,day:25,name:'Christmas Season'},
   {month:1,day:1,name:'New Year'},
@@ -40,13 +41,20 @@ function initFlashSaleTimer(){
   {month:10,day:1,name:'Festive Season'}
  ];
  function nextEvent(now){
-  const istOffset=330*60*1000;
-  const istYear=new Date(now.getTime()+istOffset).getUTCFullYear();
-  const choices=[];
-  for(let year=istYear;year<=istYear+1;year++){
+  const ist=new Date(now.getTime()+IST);
+  const year=ist.getUTCFullYear();
+  const month=ist.getUTCMonth();
+  const date=ist.getUTCDate();
+  if(ist.getUTCDay()===0){
+   return {name:'Sunday Big Blast Sale',time:Date.UTC(year,month,date+1)-IST,active:true};
+  }
+  const daysToSunday=7-ist.getUTCDay();
+  const sundayStart=Date.UTC(year,month,date+daysToSunday)-IST;
+  const choices=[{name:'Sunday Big Blast Sale',time:sundayStart,active:false}];
+  for(let y=year;y<=year+1;y++){
    events.forEach(event=>{
-    const target=Date.UTC(year,event.month-1,event.day)-istOffset;
-    if(target>now.getTime())choices.push({name:event.name,time:target});
+    const target=Date.UTC(y,event.month-1,event.day)-IST;
+    if(target>now.getTime())choices.push({name:event.name,time:target,active:false});
    });
   }
   choices.sort((a,b)=>a.time-b.time);
@@ -58,8 +66,10 @@ function initFlashSaleTimer(){
   const now=Date.now();
   if(!current||current.time<=now)current=nextEvent(new Date(now));
   if(!current)return;
-  if(title)title.textContent='Next up: '+current.name;
-  if(status)status.textContent='Countdown to our next occasion in India. Please contact the store to confirm any active offers.';
+  if(title)title.textContent=current.active?'Sunday Big Blast Sale is ON!':'Next up: '+current.name;
+  if(status)status.textContent=current.active
+   ?'Our Sunday sale day is here! Contact the store to confirm available deals, models and prices.'
+   :'Countdown to the next sale or seasonal occasion. Big Blast Sale returns every Sunday; ask the store to confirm offers.';
   const left=Math.max(0,current.time-now);
   const put=(id,n)=>{const el=document.getElementById(id);if(el)el.textContent=String(n).padStart(2,'0')};
   put('flashHours',Math.floor(left/3600000));
