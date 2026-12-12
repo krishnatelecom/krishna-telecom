@@ -403,3 +403,31 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
 @keyframes ktSeasonTwinkle{0%,100%{opacity:.65;transform:scale(.92) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
 @media(max-width:600px){.kt-season-ribbon{min-height:58px;gap:9px;padding:9px 12px}.kt-season-ribbon strong{font-size:11px}.kt-season-ribbon small{font-size:9px}.kt-season-spark{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.kt-season-spark{animation:none!important}}
+
+
+/* Automatic Sunday Big Blast — decorative banner only (no automatic price or timer claims) */
+.kt-sunday-blast-ribbon{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:17px;
+ min-height:68px;padding:11px 18px;overflow:hidden;text-align:center;color:#fff;
+ background:linear-gradient(105deg,#54218a 0%,#a82a78 34%,#e65a3a 68%,#f0a52b 100%);
+ box-shadow:0 8px 24px #7b2b7524;
+}
+.kt-sunday-blast-ribbon:before{
+ content:"";position:absolute;z-index:-1;top:-65%;left:-35%;width:28%;height:230%;
+ background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+ transform:skewX(-22deg);animation:ktSundayShine 5.5s ease-in-out infinite;
+}
+.kt-sunday-blast-copy{display:grid;gap:3px;position:relative;z-index:1}
+.kt-sunday-blast-copy strong{font-size:14px;font-weight:900;letter-spacing:1.5px;text-shadow:0 2px 8px #4b164b55}
+.kt-sunday-blast-copy small{font-size:10px;color:#fff7e8;letter-spacing:.2px}
+.kt-sunday-star{position:relative;z-index:1;color:#fff2b4;font-size:24px;text-shadow:0 0 15px #fff6c5;animation:ktSundaySpark 2.4s ease-in-out infinite}
+.kt-sunday-star:last-child{animation-delay:-1.2s}
+@keyframes ktSundayShine{0%,18%{left:-35%;opacity:0}30%{opacity:.85}62%,100%{left:115%;opacity:0}}
+@keyframes ktSundaySpark{0%,100%{transform:scale(.9) rotate(-10deg);opacity:.72}50%{transform:scale(1.16) rotate(12deg);opacity:1}}
+@media(max-width:600px){
+ .kt-sunday-blast-ribbon{min-height:60px;gap:10px;padding:9px 12px}
+ .kt-sunday-blast-copy strong{font-size:12px;letter-spacing:1px}
+ .kt-sunday-blast-copy small{font-size:9px}
+ .kt-sunday-star{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.kt-sunday-blast-ribbon:before,.kt-sunday-star{animation:none!important}}
