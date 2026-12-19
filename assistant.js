@@ -11,7 +11,7 @@
   if(!launcher||!panel||!form||!input||!messages)return;
 
   var catalogue=(typeof products!=='undefined'&&Array.isArray(products))?products:[];
-  var drag=null,moved=false;
+  var drag=null,moved=false,lastCategory=null,lastBudget=null,lastResults=[],lastQuery='';
   var categories=[
     {name:'LED TVs',terms:['tv','tvs','television','televisions','led tv','smart tv','qled','oled','टीवी','टेलीविजन']},
     {name:'Refrigerators',terms:['fridge','fridges','refrigerator','refrigerators','freezer','फ्रिज','फ्रीज','रेफ्रिजरेटर']},
@@ -108,9 +108,9 @@
   }
   function answer(raw){
     var lang=language(raw),q=normal(raw),category=detectCategory(q),budget=extractBudget(raw);
-    if(!q)return {text:say(lang,'Please type a product or question.','कृपया कोई product या सवाल लिखें।','Koi product ya sawal type karo.')};
+    if(!q)return {text:say(lang,'I’m your Krishna Telecom shopping helper. Tell me what you need, your budget, or the brand you prefer.','मैं Krishna Telecom का shopping helper हूँ। बताइए आपको क्या चाहिए, आपका budget कितना है या कौन-सा brand पसंद है।','Main Krishna Telecom ka shopping helper hoon. Batao kya chahiye, budget kitna hai, ya kaunsa brand pasand hai.')};
     if(/^(hi|hello|hey|namaste|namaskar|hii|suno|नमस्ते|नमस्कार|हेलो)$/.test(q)){
-      return {text:say(lang,'Hello! What product can I help you find?','नमस्ते! आपको कौन-सा product चाहिए?','Hello! Kaunsa product dhoondhna hai?')};
+      return {text:say(lang,'Namaste and welcome to Krishna Telecom! I can help you shortlist products, check catalogue prices and compare models. What are you shopping for today?','नमस्ते! Krishna Telecom में आपका स्वागत है। मैं products shortlist करने, catalogue prices देखने और models compare करने में मदद कर सकता हूँ। आज क्या देख रहे हैं?','Namaste! Krishna Telecom mein welcome hai. Main aapke budget ke hisaab se products shortlist karne, prices dekhne aur models compare karne mein help karunga. Aaj kya lena dekh rahe hain?')};
     }
     if(/\b(whatsapp|call|contact|address|location|direction|store|shop|phone|number|timing|hours)\b/.test(q)||/व्हाट्सऐप|पता|दुकान|फोन|समय/.test(raw)){
       return {text:say(lang,'Krishna Telecom: Opp. MM Honda, Mandli Road, Simalwara. Open daily 8 AM–8 PM. Call/WhatsApp: +91 99504 99288.','कृष्णा टेलीकॉम: MM Honda के सामने, Mandli Road, Simalwara। रोज़ सुबह 8 से रात 8 बजे तक। Call/WhatsApp: +91 99504 99288।','Store: Opp. MM Honda, Mandli Road, Simalwara. Daily 8 AM–8 PM. Call/WhatsApp: +91 99504 99288.')};
@@ -126,12 +126,16 @@
     }
     var isPrice=/\b(price|cost|rate|kitna|kitne|how much|best price|कीमत|दाम)\b/.test(q)||/कीमत|दाम|कितने रुपये/.test(raw);
     var isSpecs=/\b(feature|features|spec|specs|warranty|capacity|power|ton|litre|liter|difference|guide|suitable|details|detail)\b/.test(q)||/फीचर|स्पेसिफिकेशन|वारंटी|कितने लीटर/.test(raw);
+    var follow=/^(aur|aur dikhao|more|more options|show more|cheaper|saste|sasta|aur saste|next|dusre|doosre|other options|और|और दिखाओ|और बताओ|सस्ते|अगले)$/i.test(q);
+    if(follow&&lastQuery&&lastResults.length){return {text:say(lang,'Of course — here are a few more options from the same search.','बिल्कुल — उसी search में कुछ और options ये रहे।','Bilkul — usi search mein kuch aur options ye rahe.'),items:lastResults.slice(0,3)};}
+    if(category)lastCategory=category;if(budget!==null)lastBudget=budget;
     var items=searchProducts(raw,4);
+    if(budget!==null&&!category){return {text:say(lang,'Sure! What are you looking for within this budget — a TV, fridge, washing machine, AC or something else?','ज़रूर! इस budget में क्या देख रहे हैं — TV, fridge, washing machine, AC या कुछ और?','Bilkul! Is budget mein kya dekh rahe ho — TV, fridge, washing machine, AC ya kuch aur?')};}
     if(budget!==null){
-      if(items.length)return {text:say(lang,'These catalogue products match your category and are listed at or below ₹'+budget.toLocaleString('en-IN')+'. Prices and stock must be confirmed by the store.','आपकी category में ₹'+budget.toLocaleString('en-IN')+' या उससे कम listed price वाले products मिले हैं। Final price और stock दुकान से confirm करें।','Aapki category mein ₹'+budget.toLocaleString('en-IN')+' ya usse kam ke listed-price products mile hain. Final price aur stock store se confirm kar lena.'),items:items};
+      if(items.length){lastResults=items;lastQuery=raw;return {text:say(lang,'These catalogue products match your category and are listed at or below ₹'+budget.toLocaleString('en-IN')+'. Prices and stock must be confirmed by the store.','आपकी category में ₹'+budget.toLocaleString('en-IN')+' या उससे कम listed price वाले products मिले हैं। Final price और stock दुकान से confirm करें।','Aapki category mein ₹'+budget.toLocaleString('en-IN')+' ya usse kam ke listed-price products mile hain. Final price aur stock store se confirm kar lena.'),items:items};}
       return {text:say(lang,'I could not find a listed-price '+(category||'product')+' within ₹'+budget.toLocaleString('en-IN')+'. I will not show higher-priced items as if they fit your budget. Ask the store about unlisted offers.','₹'+budget.toLocaleString('en-IN')+' के अंदर listed price वाला '+(category||'product')+' नहीं मिला। इससे महंगे products को budget में दिखाना सही नहीं होगा। Unlisted offers के लिए दुकान से पूछें।','₹'+budget.toLocaleString('en-IN')+' ke andar listed-price '+(category||'product')+' nahi mila. Main mehange products ko budget match bolkar nahi dikhaunga. Store se offers pooch sakte ho.')};
     }
-    if(items.length){
+    if(items.length){lastResults=items;lastQuery=raw;
       if(isSpecs){
         var p=items[0],spec=(p.specs||[]).slice(0,6);
         return {text:say(lang,'Listed details for '+p.title+': '+(spec.length?spec.join(' · '):'Detailed specifications are not listed in the catalogue')+'. Please verify warranty for the exact model.',''+p.title+' की listed details: '+(spec.length?spec.join(' · '):'इसकी detailed specifications catalogue में उपलब्ध नहीं हैं')+'। Exact model की warranty confirm करें।',p.title+' ke listed details: '+(spec.length?spec.join(' · '):'Detailed specs catalogue mein listed nahi hain')+'. Exact model ki warranty confirm karna.'),items:[p]};
@@ -143,7 +147,7 @@
     if(/\b(price|product|model|buy|purchase|order|chahiye|show|find|search|suggest|recommend)\b/.test(q)||/चाहिए|दिखाओ|खरीदना|प्रोडक्ट/.test(raw)){
       return {text:say(lang,'I could not identify that product. Try a category or brand such as refrigerator, TV, AC, LG, Samsung or KENT.','यह product समझ नहीं आया। Refrigerator, TV, AC, LG, Samsung या KENT जैसी category/brand लिखें।','Product samajh nahi aaya. Fridge, TV, AC, LG, Samsung ya KENT jaisi category/brand try karo.')};
     }
-    return {text:say(lang,'I can search the store catalogue, filter by budget, show listed prices and specifications, compare products, or share store contact details.','मैं store catalogue में search, budget filter, listed prices और specifications, product comparison और store contact में मदद कर सकता हूँ।','Main catalogue search, budget filter, prices, specs, comparison aur store contact mein help kar sakta hoon.')};
+    return {text:say(lang,'I’m here to make shopping easier — tell me the product, budget, preferred brand or what matters most (price, size or features). I’ll use the store catalogue and won’t guess missing prices or stock.','आपकी shopping आसान बनाने के लिए मैं यहाँ हूँ। Product, budget, पसंदीदा brand या आपकी priority (price, size या features) बताइए। मैं store catalogue के आधार पर जवाब दूँगा और missing price/stock का अंदाज़ा नहीं लगाऊँगा।','Shopping easy banate hain! Product, budget, favourite brand ya priority (price, size, features) batao. Main store catalogue se help karunga aur missing price/stock guess nahi karunga.')};
   }
   function send(text){
     var value=String(text||'').trim();if(!value)return;
