@@ -523,3 +523,64 @@ body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon small{color:#426b8f}
 .kt-snowflake{position:absolute;top:-24px;color:#8fc9f5;text-shadow:0 1px 8px rgba(255,255,255,.95);animation:ktSnowFall linear infinite;will-change:transform}
 @keyframes ktSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(22px,50vh,0) rotate(160deg)}100%{transform:translate3d(-12px,110vh,0) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){.kt-snowfall{display:none}}
+
+
+/* Festival Takeover Mode: automatic occasion-specific visual identity.
+   Product data, prices and catalogue layout remain untouched. */
+body.kt-festival-takeover{
+  background:
+    radial-gradient(ellipse at 8% 8%,var(--kt-festival-glow,rgba(197,139,69,.10)),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,var(--kt-festival-glow,rgba(197,139,69,.08)),transparent 30%),
+    #f7f8fa;
+}
+body.kt-festival-takeover .top-announce{
+  background:linear-gradient(100deg,var(--kt-festival-deep,#101d35),var(--kt-festival-mid,#34516f),var(--kt-festival-deep,#101d35));
+}
+body.kt-festival-takeover .brand>span{
+  background:linear-gradient(145deg,var(--kt-festival-mid,#34516f),var(--kt-festival-deep,#101d35));
+  color:var(--kt-festival-bright,#ffe2a6);
+  box-shadow:0 5px 18px var(--kt-festival-glow,rgba(197,139,69,.2));
+}
+body.kt-festival-takeover .hero-slider{
+  border-color:var(--kt-festival-border,#e8d4b2);
+  box-shadow:0 18px 46px var(--kt-festival-glow,rgba(197,139,69,.12));
+}
+body.kt-festival-takeover .kt-promo-hub{
+  border-color:var(--kt-festival-border,#ead9bd);
+  background:linear-gradient(125deg,#fff,var(--kt-festival-wash,#fff9ef));
+}
+body.kt-festival-takeover .kt-season-ribbon{
+  background:linear-gradient(105deg,var(--kt-festival-deep,#172640),var(--kt-festival-mid,#526b86),var(--kt-festival-bright,#bd8747));
+  box-shadow:0 8px 26px var(--kt-festival-glow,rgba(197,139,69,.16));
+}
+body.kt-festival-takeover .kt-season-spark{color:var(--kt-festival-spark,#ffe7ae)}
+body.kt-festival-takeover .kt-festival-card{
+  background:linear-gradient(120deg,var(--kt-festival-wash,#fff9ef),#fff 72%);
+  border-color:var(--kt-festival-border,#ead9bd);
+}
+body.kt-festival-takeover .kt-promo-tag{
+  background:var(--kt-festival-wash,#fff9ef);
+  color:var(--kt-festival-deep,#754d22);
+}
+body.kt-festival-takeover .section-head .kicker,
+body.kt-festival-takeover .kt-promo-heading .kicker{color:var(--kt-festival-mid,#9a6a31)}
+body.kt-festival-takeover .kt-season-ribbon:before,
+body.kt-festival-takeover .kt-season-ribbon:after{
+  border-color:var(--kt-festival-bright,#ffe2a6);
+  opacity:.45;
+}
+body.kt-season-christmas{--kt-festival-deep:#124b35;--kt-festival-mid:#26734e;--kt-festival-bright:#a52e3c;--kt-festival-spark:#ffe8a6;--kt-festival-wash:#f0faf2;--kt-festival-border:#c6e3ce;--kt-festival-glow:rgba(28,115,78,.13)}
+body.kt-season-newyear{--kt-festival-deep:#18213d;--kt-festival-mid:#594276;--kt-festival-bright:#d5a64d;--kt-festival-spark:#ffe8a6;--kt-festival-wash:#fbf5e9;--kt-festival-border:#ead7aa;--kt-festival-glow:rgba(165,126,57,.16)}
+body.kt-season-diwali{--kt-festival-deep:#56264b;--kt-festival-mid:#a34c27;--kt-festival-bright:#e6ad42;--kt-festival-spark:#fff0ad;--kt-festival-wash:#fff6e8;--kt-festival-border:#efd2a0;--kt-festival-glow:rgba(210,126,37,.17)}
+body.kt-season-holi{--kt-festival-deep:#8d2865;--kt-festival-mid:#d75c45;--kt-festival-bright:#287c9b;--kt-festival-spark:#ffe6f2;--kt-festival-wash:#fff1f7;--kt-festival-border:#efc2d8;--kt-festival-glow:rgba(209,83,139,.15)}
+body.kt-season-republic,body.kt-season-independence{--kt-festival-deep:#15533f;--kt-festival-mid:#287a69;--kt-festival-bright:#df873c;--kt-festival-spark:#ffe0b2;--kt-festival-wash:#f1f8f3;--kt-festival-border:#c9e0d0;--kt-festival-glow:rgba(36,123,91,.13)}
+body.kt-season-makar{--kt-festival-deep:#9b4a19;--kt-festival-mid:#d17b2f;--kt-festival-bright:#f0c75e;--kt-festival-spark:#fff1bc;--kt-festival-wash:#fff8e9;--kt-festival-border:#f0d7a7;--kt-festival-glow:rgba(209,123,47,.14)}
+body.kt-season-summer{--kt-festival-deep:#075d80;--kt-festival-mid:#1596a1;--kt-festival-bright:#e0a33d;--kt-festival-spark:#fff0bd;--kt-festival-wash:#effbfc;--kt-festival-border:#c5e8ed;--kt-festival-glow:rgba(21,150,161,.13)}
+body.kt-season-monsoon{--kt-festival-deep:#164b70;--kt-festival-mid:#267d83;--kt-festival-bright:#7da4c2;--kt-festival-spark:#e2f5ff;--kt-festival-wash:#eff7fb;--kt-festival-border:#d0e3ef;--kt-festival-glow:rgba(38,125,131,.12)}
+@media(prefers-reduced-motion:no-preference){
+ body.kt-festival-takeover .kt-season-ribbon{background-size:180% 180%;animation:ktFestivalGlow 12s ease-in-out infinite}
+ @keyframes ktFestivalGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+}
+@media(prefers-reduced-motion:reduce){
+ body.kt-festival-takeover .kt-season-ribbon{animation:none!important}
+}
