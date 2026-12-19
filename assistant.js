@@ -65,9 +65,9 @@
   }
   function extractBudget(raw){
     var text=String(raw||'').toLowerCase();
-    var intent=/(under|below|within|less than|upto|up to|max(?:imum)?|budget|ke andar|ke ander|andar|ander|ke under|तक|कम|अंदर|भीतर|hazar|hazaar|हजार|हज़ार|thousand|\\b\\d+\\s*k\\b)/i.test(text);
+    var intent=/(under|below|within|less than|upto|up to|max(?:imum)?|budget|ke andar|ke ander|andar|ander|ke under|तक|कम|अंदर|भीतर|hazar|hazaar|हजार|हज़ार|thousand|\b\d+\s*k\b)/i.test(text);
     if(!intent)return null;
-    var match=text.match(/(?:₹|rs\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k|thousand|hazaar|hazar|हजार|हज़ार)?/i);
+    var match=text.match(/(?:₹|rs\.?\s*)?(\d[\d,]*(?:\.\d+)?)\s*(k|thousand|hazaar|hazar|हजार|हज़ार)?/i);
     if(!match)return null;
     var amount=Number(match[1].replace(/,/g,''));
     var unit=(match[2]||'').toLowerCase();
@@ -76,9 +76,9 @@
   }
   function listedPrice(p){
     var raw=String(p.priceLabel||p.price||'');
-    var match=raw.match(/[₹]\\s*([\\d,]+)|(?:rs\\.?|inr)\\s*([\\d,]+)/i);
+    var match=raw.match(/[₹]\s*([\d,]+)|(?:rs\.?|inr)\s*([\d,]+)/i);
     if(match)return Number((match[1]||match[2]).replace(/,/g,''));
-    var fallback=raw.match(/\\b(\\d[\\d,]{2,})\\b/);
+    var fallback=raw.match(/\b(\d[\d,]{2,})\b/);
     return fallback?Number(fallback[1].replace(/,/g,'')):0;
   }
   function answer(raw){
