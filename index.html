@@ -159,4 +159,15 @@
 })();
 </script>
 
+<section class="kt-assistant" aria-label="Krishna Telecom shopping assistant">
+  <div class="kt-assistant-panel" id="ktAssistantPanel" hidden aria-label="Shopping assistant chat">
+    <div class="kt-assistant-head"><span class="kt-assistant-avatar" aria-hidden="true">KT</span><span class="kt-assistant-title"><strong>Krishna Assistant</strong><small>Hindi · English · Hinglish</small></span><button class="kt-assistant-close" id="ktAssistantClose" type="button" aria-label="Close assistant">×</button></div>
+    <div class="kt-assistant-messages" id="ktAssistantMessages" aria-live="polite"><div class="kt-assistant-message bot">Namaste! 👋 Main Krishna Assistant hoon. Product dhoondhne, price poochhne ya products compare karne mein help kar sakta hoon.<small>You can chat in Hindi, English or Hinglish.</small></div></div>
+    <div class="kt-assistant-suggestions" id="ktAssistantSuggestions"><button type="button" data-prompt="Show me refrigerators">Find a product</button><button type="button" data-prompt="Compare Samsung TV vs LG TV">Compare products</button><button type="button" data-prompt="How can I contact the store?">Contact store</button></div>
+    <form class="kt-assistant-form" id="ktAssistantForm"><input id="ktAssistantInput" type="text" maxlength="240" autocomplete="off" placeholder="Type in Hindi, English or Hinglish…" aria-label="Message Krishna Assistant"><button type="submit" aria-label="Send message">➤</button></form>
+    <p class="kt-assistant-note">Catalogue-based helper · Final price and stock confirmed by store</p>
+  </div>
+  <button class="kt-assistant-launcher" id="ktAssistantLauncher" type="button" aria-expanded="false" aria-controls="ktAssistantPanel" aria-label="Open Krishna Assistant" title="Drag to move · Click to chat"><span class="kt-assistant-launch-icon" aria-hidden="true">✦</span><span>Ask us</span><span class="kt-assistant-drag" aria-hidden="true">⠿</span></button>
+</section>
+<script src="assistant.js?v=1"></script>
 </body></html>
