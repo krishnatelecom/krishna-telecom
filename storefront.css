@@ -759,3 +759,36 @@ body.kt-winter-theme .kt-sunday-blast-ribbon{
     scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
   }
 }
+
+
+/* Movable multilingual Krishna Telecom assistant */
+.kt-assistant{position:relative;z-index:100}
+.kt-assistant-launcher{position:fixed;right:22px;bottom:22px;z-index:101;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 16px;border:1px solid #b9d8ee;border-radius:999px;background:linear-gradient(135deg,#1d5c8b,#123c63);color:#fff;box-shadow:0 10px 30px rgba(16,65,105,.28);font:700 13px/1 inherit;cursor:grab;touch-action:none;user-select:none}
+.kt-assistant-launcher:active{cursor:grabbing}
+.kt-assistant-launch-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#ffffff24;color:#ffe5a9;font-size:18px}
+.kt-assistant-drag{margin-left:2px;color:#c6e4f7;font-size:17px}
+.kt-assistant-panel{position:fixed;right:22px;bottom:88px;z-index:102;width:min(370px,calc(100vw - 28px));height:min(540px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #c9dfef;border-radius:18px;background:#fff;box-shadow:0 22px 70px rgba(17,53,82,.24)}
+.kt-assistant-panel[hidden]{display:none}
+.kt-assistant-head{display:flex;align-items:center;gap:10px;padding:14px 15px;background:linear-gradient(110deg,#123b60,#286d9d);color:#fff}
+.kt-assistant-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff20;color:#ffe7b5;font-size:12px;font-weight:900}
+.kt-assistant-title{display:grid;gap:3px;flex:1}.kt-assistant-title strong{font-size:14px}.kt-assistant-title small{font-size:10px;color:#d8eafa}
+.kt-assistant-close{width:32px;height:32px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff16;color:#fff;font-size:23px;cursor:pointer}
+.kt-assistant-messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:linear-gradient(180deg,#f4f9fd,#fff)}
+.kt-assistant-message{max-width:92%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.kt-assistant-message.bot{align-self:flex-start;border:1px solid #dceaf4;border-bottom-left-radius:4px;background:#fff;color:#29455e}
+.kt-assistant-message.user{align-self:flex-end;border-bottom-right-radius:4px;background:#1d5c8b;color:#fff}
+.kt-assistant-message small{display:block;margin-top:5px;color:#7c91a4;font-size:10px}
+.kt-assistant-results{display:grid;gap:7px;margin-top:8px}
+.kt-assistant-product{padding:9px;border:1px solid #dce8f1;border-radius:10px;background:#f8fbfe}
+.kt-assistant-product strong{display:block;color:#183f60;font-size:11px}
+.kt-assistant-product span{display:block;margin-top:3px;color:#58758c;font-size:10px}
+.kt-assistant-product a{display:inline-block;margin-top:6px;color:#17679d;font-size:10px;font-weight:800;text-decoration:underline}
+.kt-assistant-suggestions{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid #edf2f6}
+.kt-assistant-suggestions button{flex:0 0 auto;padding:7px 9px;border:1px solid #cfe0ed;border-radius:999px;background:#f5faff;color:#245b83;font-size:10px;font-weight:700;cursor:pointer}
+.kt-assistant-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid #e8eff5;background:#fff}
+.kt-assistant-form input{flex:1;min-width:0;height:40px;padding:0 11px;border:1px solid #d5e3ed;border-radius:10px;outline:none;font:12px inherit}
+.kt-assistant-form input:focus{border-color:#4386b4;box-shadow:0 0 0 3px #4386b41c}
+.kt-assistant-form button{width:42px;border:0;border-radius:10px;background:#1d5c8b;color:#fff;font-size:18px;cursor:pointer}
+.kt-assistant-note{margin:0;padding:0 12px 9px;background:#fff;color:#8496a5;text-align:center;font-size:9px}
+@media(max-width:520px){.kt-assistant-launcher{right:14px;bottom:14px;min-height:50px;padding:0 13px}.kt-assistant-panel{right:8px;bottom:74px;width:calc(100vw - 16px);height:min(520px,calc(100dvh - 94px))}}
+@media(prefers-reduced-motion:reduce){.kt-assistant-launcher,.kt-assistant-panel{scroll-behavior:auto;transition:none}}
