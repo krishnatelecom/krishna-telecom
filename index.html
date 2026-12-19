@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=42"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=43"></head>
 <body>
 <header class="top-announce"><div class="wrap"><span>Krishna Telecom &amp; Electronics · Simalwara</span><a href="https://wa.me/919950499288" target="_blank" rel="noopener">Chat on WhatsApp</a></div></header>
 <header class="site-header"><div class="wrap header-row"><a class="brand" href="index.html"><span>KT</span><strong>Krishna Telecom<small>&amp; Electronics</small></strong></a><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products or brands"><button type="submit" aria-label="Search">⌕</button></form><div class="header-quick-links"><a class="header-call" href="tel:+919950499288" aria-label="Call Krishna Telecom">☎ <span>99504 99288</span></a><a class="header-directions" href="https://maps.google.com/?q=Krishna%20Telecom%20%26%20Electronics%2C%20Simalwara%2C%20Rajasthan" target="_blank" rel="noopener">⌖ <span>Directions</span></a></div><button class="cart-button" id="openCart" type="button">🛒 Cart <b id="cartCount">0</b></button></div><nav class="category-nav"><div class="wrap" id="categoryNav"></div></nav></header>
@@ -92,9 +92,12 @@
   else if(month===0 && day>=20 && day<=27) season={key:'republic',title:'Celebrate the spirit of India',message:'Explore trusted brands and home essentials.',emoji:'✦'};
   else if(month===2 && day>=5 && day<=20) season={key:'holi',title:'Add more colour to everyday living',message:'Find a home upgrade that makes every day brighter.',emoji:'✿'};
   else if(month>=3 && month<=5) season={key:'summer',title:'Summer-ready home upgrades',message:'Explore cooling and everyday appliances for the warmer months.',emoji:'☀'};
+  else if(month===7 && day>=10 && day<=16) season={key:'independence',title:'Celebrate the spirit of freedom',message:'A special Independence Day look at Krishna Telecom.',emoji:'✦'};
   else if(month>=6 && month<=8) season={key:'monsoon',title:'Monsoon home-care season',message:'Explore appliances that make everyday home care easier.',emoji:'❋'};
   else if(month===9 || month===10) season={key:'diwali',title:'Celebrate brighter moments',message:'Discover festive home upgrades and ask us about current offers.',emoji:'✦'};
   document.body.classList.add('kt-season-'+season.key);
+  document.body.setAttribute('data-festival',season.key);
+  if(season.key!=='everyday') document.body.classList.add('kt-festival-takeover');
   var header=document.querySelector('header');
   if(header){
     var ribbon=document.createElement('aside');
