@@ -489,3 +489,20 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
 .feedback-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;text-decoration:none}
 .feedback-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
 @media(max-width:650px){.customer-feedback{align-items:stretch;flex-direction:column;gap:16px;padding:18px}.feedback-cta{width:100%}}
+
+
+/* Verified Google Maps customer review highlights */
+.google-reviews{margin-top:28px;margin-bottom:30px;padding:26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(125deg,#f7faff,#fff)}
+.google-reviews-head{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:20px}
+.google-reviews h2{margin:6px 0 6px;font-size:clamp(21px,2.5vw,29px);color:var(--ink)}
+.google-reviews-head p{font-size:13px;color:var(--muted)}
+.google-rating{display:grid;justify-items:center;gap:2px;min-width:112px;padding:12px 18px;border:1px solid #e5eaf1;border-radius:12px;background:#fff}
+.google-rating strong{font-size:34px;line-height:1;color:var(--ink)}
+.google-stars{color:#f4a900;letter-spacing:2px;font-size:14px}
+.google-rating small,.google-review-card small{font-size:10px;color:var(--muted)}
+.google-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.google-review-card{margin:0;padding:18px;border:1px solid #e7edf4;border-radius:12px;background:#fff;min-width:0}
+.google-review-card p{margin:10px 0 12px;color:var(--ink);font-size:13px;line-height:1.6}
+.google-review-actions{display:flex;align-items:center;gap:18px;margin-top:18px}
+.google-feedback-link{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
+@media(max-width:650px){.google-reviews{padding:18px}.google-reviews-head{align-items:flex-start}.google-review-grid{grid-template-columns:1fr}.google-rating{min-width:92px;padding:10px}.google-rating strong{font-size:28px}.google-review-actions{align-items:flex-start;flex-direction:column;gap:12px}}
