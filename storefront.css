@@ -470,3 +470,12 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
 
 .store-map{margin-top:22px;padding-bottom:28px}.store-map iframe{display:block;width:100%;height:320px;border:0;border-radius:12px;background:#eef2f7}
 @media(max-width:650px){.store-map iframe{height:260px}}
+
+/* Final PDF audit polish: readable trust strip and quote-only detail actions */
+.warranty-strip{column-gap:22px;row-gap:14px;padding:20px 22px}
+.warranty-strip>div{gap:14px;align-items:flex-start}
+.warranty-strip>div>span:last-child{gap:7px}
+.warranty-strip strong{display:block;line-height:1.4}
+.warranty-strip small{display:block;line-height:1.55}
+.detail-quote-only{min-height:42px;padding:0 14px;background:#f8fafc;border-color:#b9c9d8;font-size:12px}
+@media(max-width:650px){.warranty-strip{padding:15px;row-gap:12px}.warranty-strip>div{gap:12px}}
