@@ -63,6 +63,24 @@
       return {p:p,score:score};
     }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,limit||4).map(function(x){return x.p;});
   }
+  function extractBudget(raw){
+    var text=String(raw||'').toLowerCase();
+    var intent=/(under|below|within|less than|upto|up to|max(?:imum)?|budget|ke andar|ke ander|andar|ander|ke under|तक|कम|अंदर|भीतर|hazar|hazaar|हजार|हज़ार|thousand|\\b\\d+\\s*k\\b)/i.test(text);
+    if(!intent)return null;
+    var match=text.match(/(?:₹|rs\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k|thousand|hazaar|hazar|हजार|हज़ार)?/i);
+    if(!match)return null;
+    var amount=Number(match[1].replace(/,/g,''));
+    var unit=(match[2]||'').toLowerCase();
+    if(unit&&amount<1000)amount*=1000;
+    return Number.isFinite(amount)&&amount>0?amount:null;
+  }
+  function listedPrice(p){
+    var raw=String(p.priceLabel||p.price||'');
+    var match=raw.match(/[₹]\\s*([\\d,]+)|(?:rs\\.?|inr)\\s*([\\d,]+)/i);
+    if(match)return Number((match[1]||match[2]).replace(/,/g,''));
+    var fallback=raw.match(/\\b(\\d[\\d,]{2,})\\b/);
+    return fallback?Number(fallback[1].replace(/,/g,'')):0;
+  }
   function answer(raw){
     var lang=language(raw),q=normal(raw);
     if(/\b(hi|hello|hey|namaste|namaskar|hii|suno)\b/.test(q)||/नमस्ते|नमस्कार|हेलो/.test(raw)){
@@ -79,6 +97,17 @@
       if(chosen.length<2){var fallback=findProducts(q,4);chosen=fallback.slice(0,2);}
       if(chosen.length>=2)return {text:sayFor(lang,'Here are two catalogue matches. Check the listed specifications and confirm exact variant and warranty with the store.','ये दो catalogue matches हैं। Specifications देखें और exact variant व warranty दुकान से confirm करें।','Ye 2 catalogue matches hain. Specs compare kar lo; exact variant aur warranty store se confirm karna.'),items:chosen};
       return {text:sayFor(lang,'Tell me both product names or models, for example: Samsung TV vs LG TV.','दोनों product के नाम या model लिखें, जैसे Samsung TV vs LG TV।','Dono product names/models likho, jaise Samsung TV vs LG TV.')};
+    }
+    var budget=extractBudget(raw);
+    if(budget){
+      var budgetMatches=findProducts(q,catalogue.length).filter(function(p){
+        var price=listedPrice(p);
+        return price>0&&price<=budget;
+      }).sort(function(a,b){return listedPrice(a)-listedPrice(b);}).slice(0,4);
+      if(budgetMatches.length){
+        return {text:sayFor(lang,'These TV/product options have catalogue prices within ₹'+budget.toLocaleString('en-IN')+'. Please confirm the final shop price and stock.','₹'+budget.toLocaleString('en-IN')+' के अंदर catalogue में ये options मिले हैं। Final price और stock दुकान से confirm करें।','₹'+budget.toLocaleString('en-IN')+' ke andar ye catalogue options mile hain. Final price aur stock store se confirm kar lena.'),items:budgetMatches};
+      }
+      return {text:sayFor(lang,'I could not find a product in this category with a listed price within ₹'+budget.toLocaleString('en-IN')+'. Try a higher budget or ask the store for unlisted offers.','इस category में ₹'+budget.toLocaleString('en-IN')+' के अंदर listed price वाला product नहीं मिला। Budget बढ़ाकर देखें या store से offers पूछें।','Is category mein ₹'+budget.toLocaleString('en-IN')+' ke andar listed price wala product nahi mila. Budget badha kar try karo ya store se offers poochho.')};
     }
     var matches=findProducts(q,4);
     if(matches.length){
