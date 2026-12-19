@@ -506,3 +506,20 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
 .google-review-actions{display:flex;align-items:center;gap:18px;margin-top:18px}
 .google-feedback-link{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
 @media(max-width:650px){.google-reviews{padding:18px}.google-reviews-head{align-items:flex-start}.google-review-grid{grid-template-columns:1fr}.google-rating{min-width:92px;padding:10px}.google-rating strong{font-size:28px}.google-review-actions{align-items:flex-start;flex-direction:column;gap:12px}}
+
+
+/* Winter Wonderland seasonal theme */
+body.kt-winter-theme{background:linear-gradient(180deg,#f1f8ff 0,#f8fbff 360px,#fff 900px)}
+body.kt-winter-theme .top-announce{background:linear-gradient(90deg,#102c52,#245b91,#102c52)}
+body.kt-winter-theme .site-header{box-shadow:0 8px 26px rgba(31,83,132,.09)}
+body.kt-winter-theme .category-nav{background:#eaf4ff;border-top-color:#d6e7f7}
+body.kt-winter-theme .hero-slider{border-color:#d6e8f8;box-shadow:0 16px 42px rgba(45,105,160,.12)}
+body.kt-winter-theme .kt-promo-hub,
+body.kt-winter-theme .google-reviews{border-color:#d8e9f8}
+body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon{background:linear-gradient(100deg,#d9edff,#f7fbff 48%,#dcefff);border-color:#c9e1f5;color:#17456f}
+body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon strong{color:#123b63}
+body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon small{color:#426b8f}
+.kt-snowfall{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
+.kt-snowflake{position:absolute;top:-24px;color:#8fc9f5;text-shadow:0 1px 8px rgba(255,255,255,.95);animation:ktSnowFall linear infinite;will-change:transform}
+@keyframes ktSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(22px,50vh,0) rotate(160deg)}100%{transform:translate3d(-12px,110vh,0) rotate(320deg)}}
+@media(prefers-reduced-motion:reduce){.kt-snowfall{display:none}}
