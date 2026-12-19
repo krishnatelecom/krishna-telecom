@@ -479,3 +479,13 @@ body.kt-season-republic .kt-season-ribbon small{color:#43576b}
 .warranty-strip small{display:block;line-height:1.55}
 .detail-quote-only{min-height:42px;padding:0 14px;background:#f8fafc;border-color:#b9c9d8;font-size:12px}
 @media(max-width:650px){.warranty-strip{padding:15px;row-gap:12px}.warranty-strip>div{gap:12px}}
+
+
+/* Customer feedback: transparent placeholder until verified customer reviews are collected */
+.customer-feedback{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;margin-bottom:26px;padding:24px 26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,#f8fbff,#fff)}
+.customer-feedback-copy{max-width:680px}
+.customer-feedback h2{margin:6px 0 8px;font-size:clamp(20px,2.4vw,28px);color:var(--ink)}
+.customer-feedback p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.feedback-cta{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:8px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.feedback-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:650px){.customer-feedback{align-items:stretch;flex-direction:column;gap:16px;padding:18px}.feedback-cta{width:100%}}
