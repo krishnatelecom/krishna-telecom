@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=39"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c52"><meta name="description" content="Shop electronics and home appliances at Krishna Telecom & Electronics, Simalwara. Ask for the best price on WhatsApp."><title>Krishna Telecom & Electronics</title><link rel="stylesheet" href="storefront.css?v=40"></head>
 <body>
 <header class="top-announce"><div class="wrap"><span>Krishna Telecom &amp; Electronics · Simalwara</span><a href="https://wa.me/919950499288" target="_blank" rel="noopener">Chat on WhatsApp</a></div></header>
 <header class="site-header"><div class="wrap header-row"><a class="brand" href="index.html"><span>KT</span><strong>Krishna Telecom<small>&amp; Electronics</small></strong></a><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products or brands"><button type="submit" aria-label="Search">⌕</button></form><div class="header-quick-links"><a class="header-call" href="tel:+919950499288" aria-label="Call Krishna Telecom">☎ <span>99504 99288</span></a><a class="header-directions" href="https://maps.google.com/?q=Krishna%20Telecom%20%26%20Electronics%2C%20Simalwara%2C%20Rajasthan" target="_blank" rel="noopener">⌖ <span>Directions</span></a></div><button class="cart-button" id="openCart" type="button">🛒 Cart <b id="cartCount">0</b></button></div><nav class="category-nav"><div class="wrap" id="categoryNav"></div></nav></header>
@@ -53,7 +53,7 @@
 <section class="contact"><div class="wrap contact-inner"><div><span class="kicker">NEED HELP CHOOSING?</span><h2>Talk to Krishna Telecom</h2><p>Opp. MM Honda, Mandli Road, Simalwara, Rajasthan</p><p><strong>Store hours:</strong> 8:00 AM – 8:00 PM (Daily)</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Krishna+Telecom+%26+Electronics%2C+Opp.+MM+Honda%2C+Mandli+Road%2C+Simalwara%2C+Rajasthan" target="_blank" rel="noopener">Get directions on Google Maps →</a></p></div><div class="hero-actions"><a class="whatsapp" href="https://wa.me/919950499288?text=Hello%20Krishna%20Telecom%2C%20I%20need%20help%20choosing%20a%20product." target="_blank" rel="noopener">Chat on WhatsApp</a></div></div><div class="wrap store-map"><iframe title="Krishna Telecom & Electronics location map" src="https://maps.google.com/maps?q=Krishna%20Telecom%20%26%20Electronics%2C%20Opp.%20MM%20Honda%2C%20Mandli%20Road%2C%20Simalwara%2C%20Rajasthan&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div></section></main>
 <footer><div class="wrap footer-grid"><div><div class="brand footer-brand"><span>KT</span><strong>Krishna Telecom<small>&amp; Electronics</small></strong></div><p>Electronics and home appliances for every home.</p></div><div><h3>Contact</h3><p>Opp. MM Honda, Mandli Road,<br>Simalwara, Rajasthan</p><p><strong>Opening hours:</strong> 8:00 AM – 8:00 PM (Daily)</p></div></div><div class="wrap copyright">© <span id="year"></span> Krishna Telecom &amp; Electronics · Product photos and models are subject to confirmation</div></footer>
 <div class="overlay" id="overlay" hidden></div><aside class="drawer" id="cartDrawer" aria-hidden="true"><div class="drawer-head"><h2>Shopping cart <span id="drawerCount">(0)</span></h2><button id="closeCart" type="button" aria-label="Close">×</button></div><div id="cartLines" class="cart-lines"></div><div class="drawer-bottom"><strong id="cartTotal">Price confirmed on WhatsApp</strong><p>Confirm model, availability and final price before ordering.</p><form id="orderForm"><input name="name" placeholder="Your name (optional)"><input name="address" placeholder="Delivery area or address (optional)"><button class="whatsapp full" type="submit">Send order on WhatsApp →</button></form></div></aside>
-<dialog id="productDialog"><button class="dialog-close" id="closeProduct" type="button" aria-label="Close">×</button><div id="dialogContent"></div></dialog><dialog id="compareDialog" class="compare-dialog"><button class="dialog-close" id="closeCompare" type="button" aria-label="Close">×</button><div id="compareContent"></div></dialog><script src="storefront.js?v=43"></script><script>
+<dialog id="productDialog"><button class="dialog-close" id="closeProduct" type="button" aria-label="Close">×</button><div id="dialogContent"></div></dialog><dialog id="compareDialog" class="compare-dialog"><button class="dialog-close" id="closeCompare" type="button" aria-label="Close">×</button><div id="compareContent"></div></dialog><script src="storefront.js?v=44"></script><script>
 (function(){
  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
  var io=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('kt-visible');io.unobserve(entry.target);}})},{threshold:.08});
@@ -104,6 +104,38 @@
   }
   var promo=document.querySelector('.kt-promo-hub .kt-promo-heading p');
   if(promo && season.key!=='everyday') promo.textContent=season.message+' Offers and prices are confirmed by the store.';
+})();
+</script>
+<script>
+/* Winter Wonderland theme — automatically enabled December through February in India */
+(function(){
+  var month=new Date().getMonth();
+  if(!(month===11 || month===0 || month===1)) return;
+  document.body.classList.add('kt-winter-theme');
+  var ribbon=document.querySelector('.kt-season-ribbon');
+  if(ribbon){
+    ribbon.classList.add('kt-winter-ribbon');
+    var title=ribbon.querySelector('strong');
+    var message=ribbon.querySelector('small');
+    if(title) title.textContent='Winter Wonderland at Krishna Telecom';
+    if(message) message.textContent='A cool-season look, with home comfort and winter offers.';
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layer=document.createElement('div');
+  layer.className='kt-snowfall';
+  layer.setAttribute('aria-hidden','true');
+  for(var i=0;i<24;i++){
+    var flake=document.createElement('span');
+    flake.className='kt-snowflake';
+    flake.textContent=i%4===0?'❄':'•';
+    flake.style.left=(Math.random()*100)+'%';
+    flake.style.animationDuration=(9+Math.random()*12)+'s';
+    flake.style.animationDelay=(-Math.random()*18)+'s';
+    flake.style.fontSize=(8+Math.random()*10)+'px';
+    flake.style.opacity=(0.35+Math.random()*0.5).toFixed(2);
+    layer.appendChild(flake);
+  }
+  document.body.appendChild(layer);
 })();
 </script>
 <script>
