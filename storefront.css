@@ -584,3 +584,178 @@ body.kt-season-monsoon{--kt-festival-deep:#164b70;--kt-festival-mid:#267d83;--kt
 @media(prefers-reduced-motion:reduce){
  body.kt-festival-takeover .kt-season-ribbon{animation:none!important}
 }
+
+
+/* Full Winter Wonderland storefront skin — December to February */
+body.kt-winter-theme{
+  --kt-winter-ink:#173653;
+  --kt-winter-blue:#286b9d;
+  --kt-winter-ice:#eaf5ff;
+  --kt-winter-line:#cfe3f3;
+  --kt-winter-gold:#c99b58;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(190,225,250,.55),transparent 28%),
+    radial-gradient(ellipse at 92% 14%,rgba(218,238,252,.65),transparent 30%),
+    linear-gradient(180deg,#f0f8ff 0,#f8fbff 440px,#fff 100%);
+  color:var(--kt-winter-ink);
+}
+body.kt-winter-theme .top-announce{
+  background:linear-gradient(100deg,#102f50,#286b9d 48%,#102f50);
+  box-shadow:0 3px 14px rgba(31,83,132,.13);
+}
+body.kt-winter-theme .site-header{
+  background:rgba(250,253,255,.96);
+  border-bottom:1px solid var(--kt-winter-line);
+  box-shadow:0 9px 28px rgba(36,91,137,.10);
+}
+body.kt-winter-theme .brand>span{
+  background:linear-gradient(145deg,#3986b8,#173f68);
+  color:#fff4d9;
+  box-shadow:0 5px 18px rgba(54,126,177,.24);
+}
+body.kt-winter-theme .brand small{color:#64839d}
+body.kt-winter-theme .search{
+  background:#f5faff;border-color:#c9dfef;
+  box-shadow:0 5px 18px rgba(57,117,164,.07);
+}
+body.kt-winter-theme .search button,
+body.kt-winter-theme .primary-button,
+body.kt-winter-theme .slide-cta,
+body.kt-winter-theme .buy{
+  background:linear-gradient(115deg,#347eae,#1b4e7a);
+  color:#fff;
+}
+body.kt-winter-theme .cart-button{border-color:#d5e6f3;background:#f7fbff}
+body.kt-winter-theme .cart-button b{background:#d9edfb;color:#174a73}
+body.kt-winter-theme .category-nav{
+  background:linear-gradient(90deg,#e8f4fc,#f8fcff,#e8f4fc);
+  border-color:#d5e7f4;
+}
+body.kt-winter-theme .category-nav a{color:#315d7e}
+body.kt-winter-theme .category-nav a:hover{color:#0e79b8}
+body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon{
+  background:linear-gradient(100deg,#d8edfc,#f8fcff 50%,#d8edfc);
+  border-color:#c5e0f2;color:#17456f;
+  box-shadow:0 7px 22px rgba(50,112,160,.10);
+}
+body.kt-winter-theme .hero-slider{
+  background:linear-gradient(125deg,#f5fbff 0%,#e5f3fc 48%,#d7eafa 100%);
+  border:1px solid #c6e0f2;
+  box-shadow:0 20px 48px rgba(45,105,160,.14);
+}
+body.kt-winter-theme .hero-slide .slide-kicker,
+body.kt-winter-theme .hero-slide .slide-season{color:#3477a5}
+body.kt-winter-theme .hero-slide h1 em{
+  color:#286b9d;
+  background:linear-gradient(100deg,#286b9d,#69a8cf);
+  -webkit-background-clip:text;background-clip:text;
+}
+body.kt-winter-theme .slide-visual{
+  background:radial-gradient(circle at 50% 42%,#fff 0,#e9f6ff 48%,#cfe5f6 100%);
+  border-color:#d2e7f5;
+}
+body.kt-winter-theme .slide-orbit{border-color:rgba(80,151,199,.25)}
+body.kt-winter-theme .warranty-strip,
+body.kt-winter-theme .benefits{
+  background:rgba(255,255,255,.88);
+  border-color:var(--kt-winter-line);
+  box-shadow:0 8px 24px rgba(40,99,145,.06);
+}
+body.kt-winter-theme .warranty-strip-icon,
+body.kt-winter-theme .benefits b{
+  background:#e5f3fc;color:#286b9d;
+}
+body.kt-winter-theme .category-tile{
+  background:linear-gradient(160deg,#fff,#f5faff);
+  border-color:#d9e9f5;
+  box-shadow:0 5px 18px rgba(38,94,137,.045);
+}
+body.kt-winter-theme .category-tile:hover{
+  border-color:#a9cfe8;box-shadow:0 13px 28px rgba(38,94,137,.13);
+}
+body.kt-winter-theme .section-head .kicker,
+body.kt-winter-theme .kt-promo-heading .kicker{color:#347eae}
+body.kt-winter-theme .filters,
+body.kt-winter-theme .feature-toolbar{
+  background:#f4f9fd;border-color:#d7e8f4;
+}
+body.kt-winter-theme .filters select{
+  border-color:#cbdfea;background:#fff;color:#244965;
+}
+body.kt-winter-theme .feature-toolbar-button{
+  border-color:#c9dfef;background:#fff;color:#245b83;
+}
+body.kt-winter-theme .product-card{
+  background:linear-gradient(180deg,#fff 0%,#fbfdff 100%);
+  border-color:#d9e8f3;
+  box-shadow:0 5px 18px rgba(35,83,121,.055);
+}
+body.kt-winter-theme .product-card:hover{
+  border-color:#a9cde5;box-shadow:0 16px 34px rgba(35,83,121,.14);
+}
+body.kt-winter-theme .product-photo{background:linear-gradient(180deg,#fff,#f1f8fd)}
+body.kt-winter-theme .tag{
+  background:#e7f3fb;color:#28658f;
+}
+body.kt-winter-theme .price,
+body.kt-winter-theme .detail-price{color:#226b9d}
+body.kt-winter-theme .add{
+  background:#f0f8fd;border-color:#c6dfef;color:#245d83;
+}
+body.kt-winter-theme .kt-promo-hub,
+body.kt-winter-theme .google-reviews{
+  background:linear-gradient(145deg,#fff,#f3f9fe);
+  border-color:#d5e7f3;
+  box-shadow:0 10px 28px rgba(38,91,132,.06);
+}
+body.kt-winter-theme .kt-festival-card,
+body.kt-winter-theme .kt-flash-card,
+body.kt-winter-theme .google-review-card{
+  background:linear-gradient(145deg,#fff,#f3f9fe);
+  border-color:#d3e5f2;
+}
+body.kt-winter-theme .kt-promo-tag{
+  background:#e5f2fb;color:#245d83;
+}
+body.kt-winter-theme .google-rating strong,
+body.kt-winter-theme .google-stars{color:#b88b43}
+body.kt-winter-theme .google-review-card{box-shadow:0 7px 20px rgba(37,91,133,.06)}
+body.kt-winter-theme .contact{
+  background:linear-gradient(115deg,#e4f2fb,#f5faff 55%,#dcecf8);
+  border-top:1px solid #d1e5f3;
+}
+body.kt-winter-theme .contact-inner h2{color:#173f61}
+body.kt-winter-theme .contact-inner p{color:#58758d}
+body.kt-winter-theme .contact .whatsapp{box-shadow:0 7px 18px rgba(21,136,77,.16)}
+body.kt-winter-theme .store-map iframe{border:4px solid #fff;box-shadow:0 9px 25px rgba(31,83,132,.12)}
+body.kt-winter-theme footer{
+  background:linear-gradient(115deg,#102e4d,#17466d 55%,#102e4d);
+  color:#e7f2fa;
+}
+body.kt-winter-theme .footer-brand>span{
+  background:linear-gradient(145deg,#6ba9d0,#d7ecf8);color:#173f61;
+}
+body.kt-winter-theme .footer-brand small,
+body.kt-winter-theme .copyright{color:#c1d9e9}
+body.kt-winter-theme .drawer{
+  background:linear-gradient(180deg,#f7fbff,#fff 30%);
+}
+body.kt-winter-theme .drawer-head{border-color:#d7e8f4}
+body.kt-winter-theme .drawer-head button,
+body.kt-winter-theme .dialog-close{border-color:#cfe2f0;background:#f5faff;color:#245b83}
+body.kt-winter-theme .drawer-bottom{border-color:#d7e8f4}
+body.kt-winter-theme .detail-visual{
+  background:linear-gradient(145deg,#fff,#f2f8fd);
+  border-color:#d5e7f3;
+}
+body.kt-winter-theme dialog{box-shadow:0 22px 65px rgba(20,57,87,.22)}
+body.kt-winter-theme .kt-sunday-blast-ribbon{
+  background:linear-gradient(105deg,#16466c,#367eaa 50%,#b58a4d);
+}
+.kt-snowfall{z-index:20}
+.kt-snowflake{color:#80bce4;text-shadow:0 1px 8px #fff,0 0 12px rgba(255,255,255,.9)}
+@media(prefers-reduced-motion:reduce){
+  body.kt-winter-theme *,body.kt-winter-theme *:before,body.kt-winter-theme *:after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}
