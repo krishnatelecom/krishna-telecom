@@ -523,32 +523,3 @@ body.kt-winter-theme .kt-season-ribbon.kt-winter-ribbon small{color:#426b8f}
 .kt-snowflake{position:absolute;top:-24px;color:#8fc9f5;text-shadow:0 1px 8px rgba(255,255,255,.95);animation:ktSnowFall linear infinite;will-change:transform}
 @keyframes ktSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg)}50%{transform:translate3d(22px,50vh,0) rotate(160deg)}100%{transform:translate3d(-12px,110vh,0) rotate(320deg)}}
 @media(prefers-reduced-motion:reduce){.kt-snowfall{display:none}}
-
-
-/* Animated Winter Special offer poster */
-.kt-winter-offer-poster{display:none;position:relative;isolation:isolate;overflow:hidden;min-height:340px;margin-top:22px;margin-bottom:24px;padding:clamp(24px,4vw,48px);border:1px solid #b9d9f4;border-radius:22px;background:radial-gradient(circle at 78% 45%,rgba(139,201,247,.42),transparent 31%),linear-gradient(115deg,#071e3d 0%,#123d68 48%,#d8edff 100%);box-shadow:0 18px 48px rgba(22,73,119,.2);color:#fff}
-.kt-winter-theme .kt-winter-offer-poster{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);align-items:center;gap:20px}
-.kt-poster-copy{position:relative;z-index:2;max-width:620px}
-.kt-poster-eyebrow,.kt-poster-season{display:block;font-size:10px;font-weight:900;letter-spacing:2px}
-.kt-poster-eyebrow{color:#b9dcfa}.kt-poster-season{margin-top:18px;color:#d7efff}
-.kt-poster-copy h2{margin:12px 0;font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-2px;color:#fff}
-.kt-poster-copy h2 em{font-style:normal;color:#a9dcff;text-shadow:0 0 24px rgba(169,220,255,.35)}
-.kt-poster-copy p{max-width:470px;color:#e2f2ff;font-size:14px;line-height:1.65}
-.kt-poster-copy>a{display:inline-flex;align-items:center;gap:16px;margin-top:12px;padding:14px 19px;border:1px solid rgba(255,255,255,.55);border-radius:9px;background:linear-gradient(100deg,#f4fbff,#b9e1ff);color:#12385d;font-size:11px;font-weight:900;letter-spacing:.7px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.16);transition:transform .25s,box-shadow .25s}
-.kt-poster-copy>a:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.24)}
-.kt-poster-copy>small{display:block;margin-top:12px;color:#c7e2f8;font-size:10px}
-.kt-poster-art{position:relative;display:grid;place-items:center;min-height:245px}
-.kt-poster-orbit{position:absolute;width:min(28vw,260px);aspect-ratio:1;border:1px solid rgba(255,255,255,.48);border-radius:50%;box-shadow:0 0 45px rgba(195,230,255,.25),inset 0 0 36px rgba(195,230,255,.15);animation:ktPosterOrbit 16s linear infinite}
-.kt-poster-snowglobe{position:relative;display:grid;place-items:center;gap:10px;width:180px;height:180px;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.8),rgba(139,199,241,.3) 35%,rgba(5,35,69,.78) 75%);box-shadow:0 0 45px rgba(207,236,255,.45),inset 0 0 30px rgba(255,255,255,.3);animation:ktPosterFloat 4s ease-in-out infinite}
-.kt-poster-snowglobe span{font-size:58px;color:#fff;text-shadow:0 0 22px #bde5ff;animation:ktPosterTwinkle 2.8s ease-in-out infinite}
-.kt-poster-snowglobe b{font-size:13px;line-height:1.3;letter-spacing:2px;text-align:center;color:#fff}
-.kt-poster-gift{position:absolute;top:8%;right:12%;font-size:48px;color:#d9f1ff;animation:ktPosterTwinkle 2s ease-in-out infinite}
-.kt-poster-sparkle{position:absolute;bottom:4%;left:10%;color:#e1f4ff;letter-spacing:10px;animation:ktPosterTwinkle 3s ease-in-out infinite}
-.kt-poster-snow{position:absolute;inset:12px 0 auto;text-align:center;color:rgba(225,244,255,.35);font-size:22px;letter-spacing:8px;pointer-events:none;animation:ktPosterDrift 9s ease-in-out infinite alternate}
-.kt-poster-corner{position:absolute;color:rgba(255,255,255,.25);font-size:56px;pointer-events:none}.kt-poster-corner-one{right:18px;top:18px}.kt-poster-corner-two{left:18px;bottom:8px}
-@keyframes ktPosterFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes ktPosterOrbit{to{transform:rotate(360deg)}}
-@keyframes ktPosterTwinkle{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes ktPosterDrift{to{transform:translateX(24px)}}
-@media(max-width:650px){.kt-winter-theme .kt-winter-offer-poster{grid-template-columns:1fr;gap:0;padding:25px 20px}.kt-poster-art{min-height:190px}.kt-poster-orbit{width:170px}.kt-poster-snowglobe{width:145px;height:145px}.kt-poster-snowglobe span{font-size:42px}.kt-poster-copy h2{font-size:42px}.kt-poster-copy>a{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.kt-poster-orbit,.kt-poster-snowglobe,.kt-poster-snowglobe span,.kt-poster-gift,.kt-poster-sparkle,.kt-poster-snow{animation:none!important}}
