@@ -792,3 +792,16 @@ body.kt-winter-theme .kt-sunday-blast-ribbon{
 .kt-assistant-note{margin:0;padding:0 12px 9px;background:#fff;color:#8496a5;text-align:center;font-size:9px}
 @media(max-width:520px){.kt-assistant-launcher{right:14px;bottom:14px;min-height:50px;padding:0 13px}.kt-assistant-panel{right:8px;bottom:74px;width:calc(100vw - 16px);height:min(520px,calc(100dvh - 94px))}}
 @media(prefers-reduced-motion:reduce){.kt-assistant-launcher,.kt-assistant-panel{scroll-behavior:auto;transition:none}}
+
+/* Voice shopping controls inside the main search bar */
+.search{position:relative;overflow:visible}
+.search .voice-language{height:100%;max-width:88px;padding:0 5px;border:0;border-left:1px solid #e1e8ef;background:#f7f9fc;color:#52677d;font-size:11px;font-weight:700;cursor:pointer}
+.search .voice-search-button{display:grid;place-items:center;flex:0 0 42px;width:42px;padding:0;border:0;border-left:1px solid #e1e8ef;background:#f7f9fc;color:#174ea6;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.search .voice-search-button:hover{background:#eaf2fb}
+.search .voice-search-button.is-listening{background:#fff0f0;color:#c62828;animation:ktVoicePulse 1.15s ease-in-out infinite}
+.search .voice-search-button:disabled{opacity:.45;cursor:not-allowed}
+.voice-status{position:absolute;top:calc(100% + 7px);left:0;z-index:20;max-width:min(440px,90vw);padding:5px 9px;border:1px solid #dce6ef;border-radius:7px;background:#fff;color:#52677d;font-size:10px;box-shadow:0 5px 16px #102c5212}
+.voice-status:empty{display:none}
+@keyframes ktVoicePulse{0%,100%{box-shadow:0 0 0 0 #d33a3a24}50%{box-shadow:0 0 0 6px #d33a3a16}}
+@media(max-width:650px){.search .voice-language{max-width:67px;font-size:10px}.search .voice-search-button{flex-basis:36px;width:36px;font-size:16px}.search input{padding:0 9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.search .voice-search-button.is-listening{animation:none}}
