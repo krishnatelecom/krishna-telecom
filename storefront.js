@@ -125,6 +125,60 @@ if(document.body.dataset.page==='item'){
   }
 } else {
 buildFilters();buildCategoryTiles();initBrandShowcase();initFlashSaleTimer();const pageCategory=new URLSearchParams(location.search).get('category');if(document.body.dataset.categoryPage==='true'&&pageCategory&&categories.includes(pageCategory)){ $('#categoryFilter').value=pageCategory;document.title=pageCategory+' | Krishna Telecom & Electronics';const heading=document.querySelector('.shop .section-head h2');if(heading)heading.textContent=pageCategory;const hero=document.querySelector('.hero h1');if(hero)hero.textContent=pageCategory;}render();renderCart();$('#year').textContent=new Date().getFullYear();
+
+// Voice shopping search — uses browser speech recognition; no audio is uploaded by this code.
+(function(){
+ const button=$('#voiceSearchButton'), input=$('#searchInput'), language=$('#voiceLanguage'), status=$('#voiceStatus'), form=$('#searchForm');
+ if(!button||!input||!language||!status||!form)return;
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){button.disabled=true;button.title='Voice search is not supported in this browser';status.textContent='Voice search is not supported in this browser. Try Chrome or Edge.';return;}
+ let recognition=null, listening=false, finalTranscript='';
+ function setStatus(message){status.textContent=message;}
+ function stopListening(){if(recognition){try{recognition.stop()}catch(e){}}}
+ button.addEventListener('click',function(){
+   if(listening){stopListening();return;}
+   recognition=new SpeechRecognition();
+   const selected=language.value;
+   recognition.lang=selected==='hinglish'?'hi-IN':selected;
+   recognition.interimResults=true;
+   recognition.continuous=false;
+   recognition.maxAlternatives=3;
+   finalTranscript='';
+   listening=true;
+   button.classList.add('is-listening');
+   button.setAttribute('aria-label','Stop voice search');
+   button.textContent='■';
+   setStatus(selected==='hi-IN'?'सुन रहा हूँ… बोलिए':selected==='en-IN'?'Listening… speak now':'Listening… बोलिए now');
+   recognition.onresult=function(event){
+     let interim='';
+     for(let i=event.resultIndex;i<event.results.length;i++){
+       const text=event.results[i][0].transcript;
+       if(event.results[i].isFinal)finalTranscript+=text;
+       else interim+=text;
+     }
+     input.value=(finalTranscript||interim).trim();
+     input.dispatchEvent(new Event('input',{bubbles:true}));
+     if(finalTranscript.trim())setStatus('Recognized: '+finalTranscript.trim());
+   };
+   recognition.onerror=function(event){
+     const messages={not-allowed:'Microphone permission denied. Allow microphone access in browser settings.', 'no-speech':'No speech detected. Please try again.', 'audio-capture':'No microphone was found.'};
+     setStatus(messages[event.error]||'Voice search could not start. Please try again.');
+   };
+   recognition.onend=function(){
+     listening=false;button.classList.remove('is-listening');button.textContent='🎤';
+     button.setAttribute('aria-label','Start voice search');
+     if(finalTranscript.trim()){
+       input.value=finalTranscript.trim();
+       input.dispatchEvent(new Event('input',{bubbles:true}));
+       setStatus('Searching for: '+finalTranscript.trim());
+       form.requestSubmit();
+     }else if(!status.textContent.startsWith('Microphone')&&!status.textContent.startsWith('Voice search could not')&&!status.textContent.startsWith('No speech'))setStatus('Voice search stopped.');
+   };
+   try{recognition.start()}catch(e){listening=false;button.classList.remove('is-listening');button.textContent='🎤';setStatus('Could not access microphone. Please try again.');}
+ });
+ language.addEventListener('change',function(){if(!listening)setStatus('Voice language: '+language.options[language.selectedIndex].text);});
+})();
+
 $('#searchInput').addEventListener('input',()=>{currentPage=1;render()});$('#searchForm').addEventListener('submit',e=>{e.preventDefault();render();$('#shop').scrollIntoView()});$('#categoryFilter').addEventListener('change',()=>{currentPage=1;updateSpecFilter();render()});$('#brandFilter').addEventListener('change',()=>{currentPage=1;render()});$('#clearFilters').addEventListener('click',()=>{$('#searchInput').value='';$('#categoryFilter').value='';$('#brandFilter').value='';$('#specFilter').value='';$('#sortFilter').value='';sortMode='featured';showRecentOnly=false;const rb=$('#showRecent');if(rb){rb.classList.remove('active');rb.textContent='Recently Viewed ('+recentIds().length+')'}render()});
 const savedFilter=$('#showSavedOnly');if(savedFilter)savedFilter.addEventListener('click',()=>{showSavedOnly=!showSavedOnly;currentPage=1;savedFilter.classList.toggle('active',showSavedOnly);savedFilter.textContent=showSavedOnly?'♥ Showing Wishlist':'♡ My Wishlist';render()});
 const compareOpen=$('#openCompare');if(compareOpen)compareOpen.addEventListener('click',openCompare);
