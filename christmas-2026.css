@@ -23,3 +23,15 @@ body:before{content:"";position:fixed;inset:0 0 auto;height:7px;z-index:9998;poi
 footer{border-top:3px solid #b51f32}
 @media(prefers-reduced-motion:reduce){.kt-snowflake{animation:none;display:none}html{scroll-behavior:auto}}
 @media(max-width:640px){.kt-christmas-ribbon{font-size:11px;min-height:32px;padding:6px 8px}.kt-snowflake{opacity:.55}}
+
+/* Christmas showcase: Santa hats on product photos + central sleigh scene */
+.product-card .product-photo{position:relative;display:block;overflow:hidden}
+.product-card .product-photo:after{content:"🎅";position:absolute;top:5px;right:7px;z-index:2;font-size:27px;line-height:1;filter:drop-shadow(0 2px 2px #0003);transform:rotate(12deg);pointer-events:none}
+.kt-santa-sleigh{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,22px);width:min(1120px,calc(100% - 32px));min-height:150px;margin:24px auto 12px;padding:20px 24px;overflow:hidden;border:1px solid #e8d4a7;border-radius:18px;background:radial-gradient(ellipse at 50% 120%,#fff 0 26%,transparent 27%),linear-gradient(110deg,#0d5039,#146747 52%,#0d5039);box-shadow:0 12px 28px #14583a20;color:#fff;text-align:center}
+.kt-santa-sleigh:before{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(90deg,#b51f32 0 24px,#fff 24px 36px,#d7ad57 36px 60px)}
+.kt-sleigh-art{font-size:clamp(38px,7vw,68px);line-height:1;white-space:nowrap;filter:drop-shadow(0 4px 5px #001b12aa);animation:ktSleighFloat 3.2s ease-in-out infinite}
+.kt-sleigh-copy{max-width:480px;text-align:left}.kt-sleigh-copy strong{display:block;color:#ffe6ad;font-size:clamp(17px,2.5vw,25px);letter-spacing:.3px}.kt-sleigh-copy span{display:block;margin-top:5px;color:#f4fff8;font-size:12px;line-height:1.5}
+.kt-sleigh-snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#fff9 1px,transparent 1.8px);background-size:42px 42px,67px 67px;background-position:0 0,18px 20px;opacity:.42;animation:ktSnowDrift 14s linear infinite}
+@keyframes ktSleighFloat{0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}@keyframes ktSnowDrift{to{background-position:0 42px,18px 87px}}
+@media(max-width:600px){.kt-santa-sleigh{min-height:120px;padding:15px 12px;gap:8px}.kt-sleigh-art{font-size:38px}.kt-sleigh-copy span{font-size:10px}.product-card .product-photo:after{font-size:23px;top:4px;right:5px}}
+@media(prefers-reduced-motion:reduce){.kt-sleigh-art,.kt-sleigh-snow{animation:none}}
