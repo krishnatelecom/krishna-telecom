@@ -1,0 +1,25 @@
+/* Krishna Telecom Christmas 2026 — seasonal layer; does not alter product data */
+:root{--kt-xmas-red:#b51f32;--kt-xmas-green:#126044;--kt-xmas-gold:#d7ad57}
+body{position:relative}
+body:before{content:"";position:fixed;inset:0 0 auto;height:7px;z-index:9998;pointer-events:none;background:repeating-linear-gradient(110deg,var(--kt-xmas-red) 0 34px,#fff 34px 44px,var(--kt-xmas-green) 44px 78px,#fff 78px 88px);box-shadow:0 2px 8px #132a241c}
+.kt-christmas-ribbon{position:relative;z-index:31;display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;padding:7px 14px;background:linear-gradient(90deg,#0d5039,#126044 48%,#0d5039);color:#fff;text-align:center;font:700 12px/1.4 Arial,sans-serif;letter-spacing:.25px}
+.kt-christmas-ribbon strong{color:#ffe3a0}
+.kt-christmas-ribbon .kt-xmas-star{color:#ffe3a0}
+.kt-snow-layer{position:fixed;inset:0;z-index:29;pointer-events:none;overflow:hidden}
+.kt-snowflake{position:absolute;top:-24px;color:#d9edff;text-shadow:0 1px 4px #7899b766;opacity:.78;animation:ktSnowFall linear infinite}
+@keyframes ktSnowFall{to{transform:translate3d(var(--drift,18px),110vh,0) rotate(360deg)}}
+.site-header,.top-announce,.header,.navbar,.main-header{border-bottom-color:#d8e9df}
+.site-header{box-shadow:0 3px 18px #14583a12}
+.brand>span,.brand-badge{background:linear-gradient(145deg,#b51f32,#861628)!important;box-shadow:0 3px 10px #b51f3230}
+.category-nav a:hover,.category-nav a.active{color:var(--kt-xmas-red)}
+.hero-slider,.hero,.hero-banner,.banner{border-color:#ead7b5}
+.hero-slide:first-child,.hero{background-image:linear-gradient(115deg,#fff8ed 0%,#f1f8f2 58%,#e8f3ed 100%)}
+.slide-kicker,.kicker,.eyebrow{color:var(--kt-xmas-green)}
+.slide-season{color:var(--kt-xmas-red)}
+.slide-cta,.primary-button,.btn.primary,.search button,.whatsapp,.feedback-cta{background:linear-gradient(135deg,#b51f32,#8e1728)!important}
+.product-card,.product-tile,.category-tile,.kt-festival-card,.kt-flash-card{border-color:#e8e2d7}
+.product-card:hover,.product-tile:hover{box-shadow:0 12px 28px #1d58301a}
+.kt-christmas-accent{color:var(--kt-xmas-red)}
+footer{border-top:3px solid #b51f32}
+@media(prefers-reduced-motion:reduce){.kt-snowflake{animation:none;display:none}html{scroll-behavior:auto}}
+@media(max-width:640px){.kt-christmas-ribbon{font-size:11px;min-height:32px;padding:6px 8px}.kt-snowflake{opacity:.55}}
